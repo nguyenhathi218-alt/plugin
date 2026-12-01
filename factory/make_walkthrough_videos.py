@@ -86,6 +86,75 @@ DEMOS = [
             },
         ],
     },
+    {
+        "filename": "contractor-quote-builder.mp4",
+        "title": "Contractor Quote & Trade Estimator — Live MCP Walkthrough",
+        "slug": "plumber-quote-builder",
+        "tool": "calculate_trade_estimate",
+        "cases": [
+            {
+                "label": "Test Case 1 / 2 — Plumbing Water Heater Replacement Estimate",
+                "prompt": "Build an itemized plumbing quote: 4.5 labor hours at $115/hr, 50-gal water heater ($680), fittings kit ($95), 20% markup, 8.25% tax, 30% deposit.",
+                "args": {
+                    "trade_type": "Plumbing",
+                    "labor_hours": 4.5,
+                    "hourly_rate": 115,
+                    "materials": [
+                        {"name": "50-Gallon Tank Water Heater", "qty": 1, "unit_cost": 680},
+                        {"name": "Copper Fittings & Expansion Tank Kit", "qty": 1, "unit_cost": 95},
+                    ],
+                    "markup_pct": 20,
+                    "tax_pct": 8.25,
+                    "deposit_pct": 30,
+                },
+            },
+            {
+                "label": "Test Case 2 / 2 — HVAC Coil Service & Tune-Up Quote",
+                "prompt": "Estimate an HVAC evaporator coil cleaning: 3 hours at $130/hr, coil cleaner ($32 x 2) and filter ($48), 15% markup, 7.5% tax, 25% deposit.",
+                "args": {
+                    "trade_type": "HVAC",
+                    "labor_hours": 3,
+                    "hourly_rate": 130,
+                    "materials": [
+                        {"name": "Foaming Evaporator Coil Cleaner", "qty": 2, "unit_cost": 32},
+                        {"name": "MERV-13 Pleated Air Filter", "qty": 1, "unit_cost": 48},
+                    ],
+                    "markup_pct": 15,
+                    "tax_pct": 7.5,
+                    "deposit_pct": 25,
+                },
+            },
+        ],
+    },
+    {
+        "filename": "landlord-rental-metrics.mp4",
+        "title": "Landlord Rental Metrics & Proration — Live MCP Walkthrough",
+        "slug": "rental-roi-calculator",
+        "tool": "calculate_rental_metrics",
+        "cases": [
+            {
+                "label": "Test Case 1 / 2 — Rental Property NOI, Cap Rate & 1% Rule Audit",
+                "prompt": "Evaluate a $260,000 duplex with $2,750/mo rent, $890/mo operating expenses, and $52,000 down payment.",
+                "args": {
+                    "mode": "roi",
+                    "purchase_price": 260000,
+                    "monthly_rent": 2750,
+                    "monthly_expenses": 890,
+                    "down_payment": 52000,
+                },
+            },
+            {
+                "label": "Test Case 2 / 2 — Mid-Month Move-In Rent Proration",
+                "prompt": "Calculate prorated rent for a tenant moving in for 17 occupied days in a 31-day month at $2,150/month.",
+                "args": {
+                    "mode": "prorate",
+                    "monthly_rent": 2150,
+                    "days_occupied": 17,
+                    "days_in_month": 31,
+                },
+            },
+        ],
+    },
 ]
 
 

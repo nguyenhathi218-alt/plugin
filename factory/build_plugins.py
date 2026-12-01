@@ -180,6 +180,13 @@ PRIMARY_MCP_TOOL = {
     "lecture-notes-quiz": "build_spaced_repetition_plan",
     "screen-recorder-sop": "estimate_voiceover_pacing",
     "tutorial-video-script": "estimate_voiceover_pacing",
+    "plumber-quote-builder": "calculate_trade_estimate",
+    "hvac-quote-calculator": "calculate_trade_estimate",
+    "cleaning-quote-estimator": "calculate_trade_estimate",
+    "handyman-estimate-pro": "calculate_trade_estimate",
+    "landlord-lease-helper": "calculate_rental_metrics",
+    "rental-roi-calculator": "calculate_rental_metrics",
+    "tenant-screening-guide": "calculate_rental_metrics",
 }
 
 

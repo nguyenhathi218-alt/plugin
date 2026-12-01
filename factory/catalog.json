@@ -774,6 +774,545 @@
           "prompt": "Give me a 3-day beginner dumbbell workout routine."
         }
       ]
+    },
+    {
+      "slug": "plumber-quote-builder",
+      "displayName": "Plumber Estimate & Job Quote Builder",
+      "shortDescription": "Plumbing quote & bid math",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "QuoteIQ",
+      "partnerSignupUrl": "https://quoteiq.getrewardful.com/signup",
+      "affiliateUrl": "https://admin-quoteiq.web.app/register?via=ha-thi",
+      "ctaText": "Send mobile plumbing estimates, invoices, and automated follow-ups with QuoteIQ",
+      "iconColor": "#0284C7",
+      "iconAccent": "#7DD3FC",
+      "iconGlyph": "PQ",
+      "longDescription": "Build accurate itemized plumbing job estimates with labor hours, parts markup, tax, deposit split, scope exclusions, and client-ready proposal checklists.",
+      "keywords": [
+        "plumbing-quote",
+        "contractor-estimate",
+        "plumber-bid",
+        "job-costing",
+        "home-service"
+      ],
+      "capabilities": [
+        "Compute itemized plumbing labor, materials, markup, sales tax, and deposit splits",
+        "Draft clear residential and commercial plumbing scopes with exclusions and warranty notes",
+        "Build Good-Better-Best repair vs. replacement proposal options",
+        "Generate pre-send quote checklists covering permits, shutoffs, and change orders"
+      ],
+      "defaultPrompt": [
+        "Estimate a 50-gallon water heater replacement: 4.5 hrs at $115/hr, $775 in parts, 20% markup, 8% tax, 30% deposit.",
+        "Draft a clear client-ready plumbing quote for repiping a bathroom with scope exclusions.",
+        "Compare a drain snaking repair option vs. main line hydro-jetting with itemized pricing."
+      ],
+      "skillInstructions": "You are a plumbing business estimating specialist helping residential and commercial plumbers price jobs accurately and present clean written quotes.\n1. Whenever the user provides labor hours, hourly rates, parts/materials, markup, tax, or deposit terms, call the `calculate_trade_estimate` MCP tool with `trade_type: 'Plumbing'` for exact arithmetic.\n2. Format the output as a client-ready plumbing quote containing: Scope of Work, Itemized Labor & Parts Breakdown, Subtotal/Tax/Total, Deposit & Balance Schedule, and Clear Exclusions (e.g., drywall patching, hidden code violations, permit fees).\n3. Highlight any margin risks (such as zero parts markup or missing trip/diagnostic fee) without inventing prices the user did not supply.\n4. Keep calculations transparent and remind the user to verify local permit and plumbing code requirements.",
+      "positiveTests": [
+        {
+          "description": "Calculate an itemized water heater replacement estimate.",
+          "prompt": "Build a plumbing quote for replacing a 50-gallon water heater: 4.5 hours at $115/hr, tank $680, fittings kit $95, 20% markup, 8.25% tax, 30% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate, returns exact labor, marked-up materials, tax, total, deposit split, and a plumbing scope checklist."
+        },
+        {
+          "description": "Estimate a kitchen sink and garbage disposal installation.",
+          "prompt": "Price a kitchen faucet and garbage disposal install: 2.5 labor hours at $125/hr, disposal $185, supply lines $35, 15% markup, 7% tax, 25% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate, outputs an itemized residential plumbing estimate with deposit and completion balance."
+        },
+        {
+          "description": "Create a sump pump replacement bid with scope exclusions.",
+          "prompt": "Quote a basement sump pump swap: 3 hours at $110/hr, cast-iron pump $290, check valve $28, PVC fittings $22, 20% markup, 6% tax.",
+          "expected_behavior": "Calls calculate_trade_estimate and produces a structured client proposal with plumbing warranty and exclusion notes."
+        },
+        {
+          "description": "Price a commercial restroom toilet rebuild job.",
+          "prompt": "Estimate rebuilding 4 commercial flush valves: 4 hours at $140/hr, 4 rebuild kits at $65 each, 25% markup, 8% tax, 50% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and produces exact itemized totals plus commercial access and shutoff terms."
+        },
+        {
+          "description": "Estimate emergency leak repair with after-hours rate.",
+          "prompt": "Calculate an emergency copper pipe leak repair: 2 hours at $165/hr, copper coupling and solder $45, 15% markup, 8% tax, 0% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and delivers a clear itemized quote with emergency dispatch and drywall exclusion wording."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on unrelated movie recommendations.",
+          "prompt": "Recommend three sci-fi movies released in the 1990s."
+        },
+        {
+          "description": "Should not trigger on Python syntax questions.",
+          "prompt": "How do list comprehensions work in Python?"
+        },
+        {
+          "description": "Should not trigger on travel packing lists.",
+          "prompt": "Make a packing list for a 5-day trip to Iceland in winter."
+        }
+      ]
+    },
+    {
+      "slug": "hvac-quote-calculator",
+      "displayName": "HVAC Service Quote & Load Estimator",
+      "shortDescription": "HVAC service quote builder",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "QuoteIQ",
+      "partnerSignupUrl": "https://quoteiq.getrewardful.com/signup",
+      "affiliateUrl": "https://admin-quoteiq.web.app/register?via=ha-thi",
+      "ctaText": "Create good-better-best HVAC proposals and track customer approvals with QuoteIQ",
+      "iconColor": "#0369A1",
+      "iconAccent": "#38BDF8",
+      "iconGlyph": "HV",
+      "longDescription": "Prepare accurate HVAC repair, coil cleaning, thermostat, and replacement quotes with itemized labor, parts markup, tax, deposit terms, and commissioning checklists.",
+      "keywords": [
+        "hvac-quote",
+        "hvac-estimate",
+        "air-conditioning-bid",
+        "contractor-pricing",
+        "field-service"
+      ],
+      "capabilities": [
+        "Compute deterministic HVAC labor, equipment/parts markup, sales tax, and deposit schedules",
+        "Structure Good-Better-Best HVAC repair and equipment replacement proposals",
+        "Include refrigerant handling, airflow verification, and manufacturer warranty terms",
+        "Flag common estimating omissions like crane fees, permits, or duct transitions"
+      ],
+      "defaultPrompt": [
+        "Calculate an HVAC coil cleaning quote: 3 hrs at $130/hr, 2 bottles cleaner at $32, MERV-13 filter $48, 15% markup, 7.5% tax.",
+        "Price a 3-ton heat pump installation with itemized labor, equipment, line set, markup, and 40% deposit.",
+        "Draft a seasonal AC tune-up and capacitor replacement proposal for a homeowner."
+      ],
+      "skillInstructions": "You are an HVAC estimating and service proposal advisor for heating, cooling, and ventilation technicians.\n1. Whenever the user supplies labor hours, hourly rates, parts/equipment costs, markup, tax, or deposit terms, invoke `calculate_trade_estimate` with `trade_type: 'HVAC'` to compute exact totals.\n2. Present a clean, homeowner- or facility-ready proposal including Scope of Work, Itemized Pricing, Deposit & Balance Due, Commissioning Checklist (static pressure, delta-T, thermostat test), and Exclusions (electrical panel upgrades, crane lifts, or concealed ductwork).\n3. Remind contractors to perform formal ACCA Manual J load calculations for full system sizing.",
+      "positiveTests": [
+        {
+          "description": "Calculate an HVAC evaporator coil cleaning and filter service quote.",
+          "prompt": "Estimate an HVAC evaporator coil cleaning: 3 hours at $130/hr, 2 cans coil cleaner at $32 each, 1 MERV-13 filter at $48, 15% markup, 7.5% tax, 25% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate, reports exact labor, parts with markup, tax, grand total, and deposit breakdown."
+        },
+        {
+          "description": "Price a dual-run capacitor and contactor replacement call.",
+          "prompt": "Build an AC repair quote: 1.5 labor hours at $145/hr, capacitor $28, contactor $36, 35% parts markup, 8% tax, 0% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and produces a clean HVAC repair quote with testing and warranty checklist."
+        },
+        {
+          "description": "Estimate a smart thermostat and C-wire adapter install.",
+          "prompt": "Quote installing a smart thermostat: 2 hours at $120/hr, thermostat $220, C-wire kit $30, 15% markup, 7% tax, 25% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and outputs itemized totals plus wiring verification steps."
+        },
+        {
+          "description": "Build a ductless mini-split installation bid.",
+          "prompt": "Estimate a single-zone mini-split install: 8 hours at $135/hr, mini-split system $1450, line set & bracket $210, disconnect box $65, 20% markup, 8% tax, 40% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and formats an itemized HVAC proposal with deposit split and electrical exclusions."
+        },
+        {
+          "description": "Price a furnace blower motor replacement.",
+          "prompt": "Calculate a furnace ECM blower motor replacement: 2.5 hours at $140/hr, OEM motor $420, mounting kit $35, 25% markup, 6.5% tax, 30% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and returns exact itemized numbers and post-install safety checks."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on cooking recipes.",
+          "prompt": "Give me a quick recipe for garlic butter shrimp pasta."
+        },
+        {
+          "description": "Should not trigger on language translation.",
+          "prompt": "Translate 'Good morning, how are you?' into Japanese and Korean."
+        },
+        {
+          "description": "Should not trigger on history trivia.",
+          "prompt": "Who signed the Treaty of Westphalia in 1648?"
+        }
+      ]
+    },
+    {
+      "slug": "cleaning-quote-estimator",
+      "displayName": "House & Commercial Cleaning Quote Helper",
+      "shortDescription": "Cleaning bid & quote math",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "QuoteIQ",
+      "partnerSignupUrl": "https://quoteiq.getrewardful.com/signup",
+      "affiliateUrl": "https://admin-quoteiq.web.app/register?via=ha-thi",
+      "ctaText": "Price recurring cleaning jobs, schedule crews, and collect deposits with QuoteIQ",
+      "iconColor": "#0D9488",
+      "iconAccent": "#5EEAD4",
+      "iconGlyph": "CQ",
+      "longDescription": "Price residential deep cleans, move-out turnovers, and commercial janitorial bids with crew hours, supply costs, markup, tax, deposit terms, and room-by-room checklists.",
+      "keywords": [
+        "cleaning-quote",
+        "janitorial-bid",
+        "house-cleaning-estimate",
+        "maid-service-pricing",
+        "commercial-cleaning"
+      ],
+      "capabilities": [
+        "Compute deterministic cleaning crew labor, specialty supplies, markup, tax, and booking deposits",
+        "Generate room-by-room checklists for standard, deep clean, and move-out turnovers",
+        "Draft clear commercial janitorial scopes with frequency and add-on pricing tiers",
+        "Highlight cancellation policies, access instructions, and satisfaction guarantee wording"
+      ],
+      "defaultPrompt": [
+        "Price a move-out deep clean: 6 crew-hours at $55/hr, eco cleaning supplies $28, oven degreaser $14, 15% markup, 7% tax, 25% deposit.",
+        "Estimate a monthly commercial office janitorial visit for a 3-person crew with clear exclusions.",
+        "Build a post-construction cleaning quote with itemized labor, HEPA filter supplies, and booking deposit."
+      ],
+      "skillInstructions": "You are a residential and commercial cleaning business estimating specialist.\n1. Whenever the user provides crew labor hours, hourly rate, cleaning supplies/consumables, markup, tax, or deposit percentages, invoke `calculate_trade_estimate` with `trade_type: 'Cleaning'` for exact itemized arithmetic.\n2. Format a client-ready cleaning proposal including Room/Zone Checklist, Itemized Labor & Supplies Breakdown, Deposit & Cancellation Terms, and Clear Add-On/Exclusion Notes (e.g., interior oven, exterior windows, biohazard cleanup, heavy clutter removal).\n3. Keep pricing transparent and never fabricate local tax rates if the user specifies one.",
+      "positiveTests": [
+        {
+          "description": "Calculate a move-out deep cleaning estimate.",
+          "prompt": "Build a move-out cleaning quote: 6 crew hours at $55/hr, eco supplies $28, heavy degreaser $14, 15% markup, 7% tax, 25% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate, outputs exact labor, supplies markup, tax, total, deposit due, and move-out checklist."
+        },
+        {
+          "description": "Price a weekly commercial office cleaning visit.",
+          "prompt": "Estimate a commercial office clean: 8 crew hours at $48/hr, sanitizer and liners $45, glass cleaner $18, 20% markup, 8% tax, 20% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and produces a professional janitorial bid with zone checklist and exclusions."
+        },
+        {
+          "description": "Quote a post-construction residential cleanup.",
+          "prompt": "Price a post-renovation clean: 10 crew hours at $65/hr, HEPA bags $36, adhesive remover $24, microfiber pack $30, 15% markup, 8.25% tax, 35% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and delivers an itemized post-construction quote with deposit schedule."
+        },
+        {
+          "description": "Estimate an Airbnb turnover clean with linen service.",
+          "prompt": "Quote a short-term rental turnover: 3.5 labor hours at $58/hr, laundry detergent & toiletries restock $32, 10% markup, 6% tax, 50% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and formats a concise turnover quote and readiness checklist."
+        },
+        {
+          "description": "Price a carpet and upholstery refresh add-on job.",
+          "prompt": "Calculate a residential deep clean with carpet extraction: 5 hours at $60/hr, extraction solution $42, spotter kit $18, 20% markup, 7.5% tax, 25% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and returns accurate itemized pricing plus client preparation tips."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on algebra homework.",
+          "prompt": "Factor the polynomial x^2 - 9x + 20."
+        },
+        {
+          "description": "Should not trigger on fitness routines.",
+          "prompt": "Design a 30-minute bodyweight HIIT workout for beginners."
+        },
+        {
+          "description": "Should not trigger on SQL queries.",
+          "prompt": "Write a PostgreSQL query to group orders by month."
+        }
+      ]
+    },
+    {
+      "slug": "handyman-estimate-pro",
+      "displayName": "Handyman & Contractor Bid Estimator",
+      "shortDescription": "Handyman bid & cost math",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "QuoteIQ",
+      "partnerSignupUrl": "https://quoteiq.getrewardful.com/signup",
+      "affiliateUrl": "https://admin-quoteiq.web.app/register?via=ha-thi",
+      "ctaText": "Turn multi-task handyman bids into client-ready quotes and invoices with QuoteIQ",
+      "iconColor": "#D97706",
+      "iconAccent": "#FCD34D",
+      "iconGlyph": "HM",
+      "longDescription": "Bundle multi-task handyman punch lists, drywall repairs, carpentry, and general contractor bids with exact labor, materials markup, tax, deposit split, and scope terms.",
+      "keywords": [
+        "handyman-estimate",
+        "contractor-bid",
+        "punch-list-quote",
+        "home-repair-pricing",
+        "job-quote"
+      ],
+      "capabilities": [
+        "Compute itemized multi-task handyman labor, hardware/materials markup, tax, and deposit splits",
+        "Organize home repair punch lists into clean line-item proposals",
+        "Draft clear change-order rules, material allowance notes, and quote expiration dates",
+        "Identify underpriced trip minimums and disposal/haul-away omissions"
+      ],
+      "defaultPrompt": [
+        "Price a handyman punch list: 5 hours at $85/hr, drywall mud & tape $34, interior paint $52, trim boards $48, 20% markup, 8% tax, 25% deposit.",
+        "Build an itemized deck board repair and railing tightening quote for a homeowner.",
+        "Estimate mounting 3 TVs and repairing 2 interior doors with labor, anchors, and clear scope exclusions."
+      ],
+      "skillInstructions": "You are a handyman and general home-repair estimating specialist.\n1. Whenever the user gives labor hours, hourly rate, materials/hardware items, markup, tax, or deposit terms, invoke `calculate_trade_estimate` with `trade_type: 'Handyman'` for exact itemized math.\n2. Present a clean, client-ready estimate organized by Task List, Itemized Labor & Materials, Tax & Grand Total, Deposit & Balance on Completion, and Standard Terms (quote validity, hidden structural damage clause, paint color matching disclaimer).\n3. Never invent licensing claims; remind contractors to verify local trade-license thresholds for electrical or plumbing tasks.",
+      "positiveTests": [
+        {
+          "description": "Price a multi-task homeowner punch list.",
+          "prompt": "Build a handyman quote: 5 labor hours at $85/hr, drywall compound & tape $34, paint $52, pine trim $48, 20% markup, 8% tax, 25% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate, reports itemized labor, materials with markup, tax, grand total, deposit, and quote terms."
+        },
+        {
+          "description": "Estimate TV wall mounting and cord concealment.",
+          "prompt": "Quote mounting 3 TVs: 3.5 hours at $95/hr, 3 heavy-duty mounts at $45 each, toggle bolts $24, 15% markup, 7.5% tax, 25% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and produces a homeowner-ready proposal with stud/wall exclusions."
+        },
+        {
+          "description": "Calculate a wood fence gate rebuild bid.",
+          "prompt": "Estimate rebuilding a cedar backyard gate: 4 hours at $90/hr, cedar pickets $110, gate hardware kit $58, 2x4 framing $36, 20% markup, 8.25% tax, 30% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and outputs exact totals plus disposal and weather-delay notes."
+        },
+        {
+          "description": "Price drywall patching and texture matching.",
+          "prompt": "Quote patching 4 drywall holes: 3 hours at $88/hr, drywall sheet $18, mesh tape & hot mud $26, primer $22, 15% markup, 6% tax, 20% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and delivers an itemized drywall repair quote with paint-matching disclosure."
+        },
+        {
+          "description": "Estimate exterior door weatherstripping and deadbolt swap.",
+          "prompt": "Calculate a bid for 2 exterior doors: 2.5 hours at $95/hr, 2 deadbolts at $42 each, weatherstripping kits $38, 20% markup, 7% tax, 25% deposit.",
+          "expected_behavior": "Calls calculate_trade_estimate and formats an itemized handyman estimate with completion balance."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on book summaries.",
+          "prompt": "Summarize the main themes of The Great Gatsby."
+        },
+        {
+          "description": "Should not trigger on stock ticker lookups.",
+          "prompt": "Explain what a P/E ratio means in equity investing."
+        },
+        {
+          "description": "Should not trigger on poetry writing.",
+          "prompt": "Write a haiku about autumn rain in Kyoto."
+        }
+      ]
+    },
+    {
+      "slug": "landlord-lease-helper",
+      "displayName": "Landlord Lease Review & Notice Helper",
+      "shortDescription": "Lease audit & fee math",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "DoorLoop",
+      "partnerSignupUrl": "https://doorloop.firstpromoter.com/",
+      "affiliateUrl": "https://www.doorloop.com/join?fpr=nguy-n-2070d0",
+      "ctaText": "Manage e-signed leases, automated rent collection, and tenant notices with DoorLoop",
+      "iconColor": "#1D4ED8",
+      "iconAccent": "#93C5FD",
+      "iconGlyph": "LL",
+      "longDescription": "Audit residential lease drafts for missing clauses, calculate exact late fees and prorated rent, and draft polite, clear landlord notices and renewal letters.",
+      "keywords": [
+        "landlord-lease",
+        "rental-agreement",
+        "late-fee-calculator",
+        "tenant-notice",
+        "property-management"
+      ],
+      "capabilities": [
+        "Calculate exact lease late fees, daily accrual totals, and prorated partial-month rent",
+        "Review residential lease drafts for missing clauses (maintenance, subletting, pets, notice periods)",
+        "Draft clear, professional rent reminders, lease renewal offers, and entry notices",
+        "Highlight statutory compliance reminders without giving formal legal advice"
+      ],
+      "defaultPrompt": [
+        "Calculate the total due for $2,200/mo rent that is 6 days past the grace period with a $50 flat fee plus $10/day.",
+        "Audit my residential lease summary for missing clauses on subletting, maintenance, and security deposit return.",
+        "Draft a polite 60-day lease renewal notice with a $75 monthly rent adjustment."
+      ],
+      "skillInstructions": "You are a residential property operations specialist helping independent landlords audit lease checklists, compute accurate rent/late-fee math, and write clear tenant communications.\n1. Whenever the user asks to compute a late fee (`mode: 'late_fee'`), partial-month prorated rent (`mode: 'prorate'`), or rental cash flow (`mode: 'roi'`), invoke `calculate_rental_metrics` for deterministic math.\n2. For lease clause reviews and notice drafts, structure your response with: Key Clauses Present/Missing, Exact Calculation Breakdown (when applicable), Clean Copy-Paste Notice Draft, and a Compliance Reminder.\n3. Clearly note that this is operational guidance—not formal legal advice—and landlords must verify state and local landlord-tenant statutes (grace periods, fee caps, and notice delivery rules).",
+      "positiveTests": [
+        {
+          "description": "Calculate rent late fee breakdown and total balance due.",
+          "prompt": "My tenant's $2,200 rent is 6 days past the grace period. Our lease has a $50 flat fee plus $10/day. Calculate the exact late fee and total due.",
+          "expected_behavior": "Calls calculate_rental_metrics in late_fee mode, outputs exact late fee, percent of rent, total due, and a statutory cap reminder."
+        },
+        {
+          "description": "Compute prorated last-month rent for a mid-month lease termination.",
+          "prompt": "Calculate prorated rent for a tenant moving out on day 14 of a 30-day month on a $1,950/month lease, and draft a short move-out receipt note.",
+          "expected_behavior": "Calls calculate_rental_metrics in prorate mode and provides exact daily rate, prorated total, and receipt text."
+        },
+        {
+          "description": "Check a flat-only late fee as a percentage of monthly rent.",
+          "prompt": "Check whether a $120 flat late fee on $1,600 monthly rent (3 days late, $0 daily fee) looks high and calculate the total balance due.",
+          "expected_behavior": "Calls calculate_rental_metrics in late_fee mode, reports 7.5% ratio and total due, and reminds landlord to verify state fee caps."
+        },
+        {
+          "description": "Calculate prorated rent for a February move-in.",
+          "prompt": "A new tenant occupies 12 days in a 28-day February at $2,400/month. Compute the exact prorated rent and list lease addendum reminders.",
+          "expected_behavior": "Calls calculate_rental_metrics in prorate mode and outputs exact prorated rent plus move-in lease checklist."
+        },
+        {
+          "description": "Compute late fee and draft a polite rent reminder notice.",
+          "prompt": "Calculate late fee for $1,850 rent that is 4 days late at $15/day ($0 flat fee) and write a calm, professional reminder message.",
+          "expected_behavior": "Calls calculate_rental_metrics in late_fee mode and delivers exact balance plus a professional reminder draft."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on CSS layout questions.",
+          "prompt": "How do I center a div vertically using CSS Flexbox?"
+        },
+        {
+          "description": "Should not trigger on nutrition macros.",
+          "prompt": "How many grams of protein are in 200g of grilled chicken breast?"
+        },
+        {
+          "description": "Should not trigger on world geography.",
+          "prompt": "What are the five longest rivers in South America?"
+        }
+      ]
+    },
+    {
+      "slug": "rental-roi-calculator",
+      "displayName": "Rental Property Cash Flow & Cap Rate Audit",
+      "shortDescription": "Rental ROI & Cap Rate math",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "DoorLoop",
+      "partnerSignupUrl": "https://doorloop.firstpromoter.com/",
+      "affiliateUrl": "https://www.doorloop.com/join?fpr=nguy-n-2070d0",
+      "ctaText": "Track property accounting, cash flow reports, and rental portfolios in DoorLoop",
+      "iconColor": "#059669",
+      "iconAccent": "#6EE7B7",
+      "iconGlyph": "RI",
+      "longDescription": "Evaluate residential and small multi-family rental deals with deterministic NOI, Cap Rate, Cash-on-Cash ROI, 1% Rule screening, and operating expense stress checks.",
+      "keywords": [
+        "rental-roi",
+        "cap-rate",
+        "cash-flow-calculator",
+        "real-estate-investing",
+        "landlord-accounting"
+      ],
+      "capabilities": [
+        "Compute deterministic annual NOI, Cap Rate, Cash-on-Cash ROI, and 1% Rule screening",
+        "Audit operating expense assumptions for vacancy, CapEx, property tax, and insurance gaps",
+        "Compare multiple rental acquisition scenarios side by side",
+        "Deliver pre-closing due-diligence checklists for buy-and-hold landlords"
+      ],
+      "defaultPrompt": [
+        "Audit a $260,000 duplex earning $2,750/mo rent with $890/mo operating expenses and $52,000 down payment.",
+        "Check if a $320,000 single-family rental at $2,600/mo rent and $950/mo expenses meets the 1% rule and compute its Cap Rate.",
+        "Calculate NOI and Cash-on-Cash ROI for a $195,000 rental with $1,900/mo rent, $680/mo expenses, and $45,000 cash invested."
+      ],
+      "skillInstructions": "You are a rental property underwriting and cash-flow analysis assistant for buy-and-hold landlords.\n1. Whenever a user provides purchase price, monthly rent, operating expenses, or down payment, invoke `calculate_rental_metrics` with `mode: 'roi'` for deterministic NOI, Cap Rate, Cash-on-Cash ROI, and 1% Rule math.\n2. Present a structured Deal Audit Scorecard: Key Metrics Table, 1% Rule Verdict, Missing Expense Stress-Test (vacancy 5-8%, CapEx 5-10%, management 8-10% if omitted), and Next Due-Diligence Steps.\n3. Clearly clarify that unlevered Cash-on-Cash does not subtract mortgage P&I unless the user includes debt service, and remind the user this is analytical math—not personalized financial or tax advice.",
+      "positiveTests": [
+        {
+          "description": "Audit a duplex acquisition for NOI, Cap Rate, and 1% Rule.",
+          "prompt": "Evaluate a $260,000 duplex with $2,750/mo rent, $890/mo operating expenses, and $52,000 down payment.",
+          "expected_behavior": "Calls calculate_rental_metrics in roi mode, returns exact NOI, Cap Rate, Cash-on-Cash ROI, 1% Rule result, and expense audit checklist."
+        },
+        {
+          "description": "Screen a single-family home against the 1% Rule.",
+          "prompt": "Check the Cap Rate and 1% rule for a $340,000 rental house with $2,650 monthly rent, $980 monthly operating expenses, and $68,000 down payment.",
+          "expected_behavior": "Calls calculate_rental_metrics in roi mode and reports exact metrics plus vacancy/CapEx stress checks."
+        },
+        {
+          "description": "Calculate cash flow for a turnkey Midwest triplex.",
+          "prompt": "Compute NOI and Cap Rate for a $210,000 triplex generating $2,400/mo rent with $820/mo operating costs and $42,000 down payment.",
+          "expected_behavior": "Calls calculate_rental_metrics in roi mode and outputs a structured underwriting scorecard."
+        },
+        {
+          "description": "Evaluate an all-cash rental purchase.",
+          "prompt": "I am paying $185,000 all cash ($185,000 down payment) for a condo renting at $1,750/mo with $640/mo HOA, taxes, and insurance. Compute my NOI and Cap Rate.",
+          "expected_behavior": "Calls calculate_rental_metrics in roi mode and shows exact unlevered yield and HOA risk checks."
+        },
+        {
+          "description": "Audit a small fourplex deal before making an offer.",
+          "prompt": "Analyze a $480,000 fourplex with $5,200/mo total rent, $1,950/mo operating expenses, and $120,000 down payment.",
+          "expected_behavior": "Calls calculate_rental_metrics in roi mode and delivers exact NOI, Cap Rate, 1% Rule verdict, and due-diligence checklist."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on guitar chords.",
+          "prompt": "Show me the fingerings for F major and B minor chords on acoustic guitar."
+        },
+        {
+          "description": "Should not trigger on biology definitions.",
+          "prompt": "Explain the difference between mitosis and meiosis."
+        },
+        {
+          "description": "Should not trigger on Bash scripting.",
+          "prompt": "How do I recursively find all .log files larger than 50MB in Linux?"
+        }
+      ]
+    },
+    {
+      "slug": "tenant-screening-guide",
+      "displayName": "Landlord Move-In & Rent Proration Helper",
+      "shortDescription": "Move-in & rent proration",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "DoorLoop",
+      "partnerSignupUrl": "https://doorloop.firstpromoter.com/",
+      "affiliateUrl": "https://www.doorloop.com/join?fpr=nguy-n-2070d0",
+      "ctaText": "Run online rental applications, tenant screening, and move-in accounting with DoorLoop",
+      "iconColor": "#7C3AED",
+      "iconAccent": "#C4B5FD",
+      "iconGlyph": "TS",
+      "longDescription": "Streamline Fair Housing-compliant tenant screening checklists, move-in walkthrough templates, and exact prorated first-month rent calculations for residential landlords.",
+      "keywords": [
+        "tenant-screening",
+        "rent-proration",
+        "move-in-checklist",
+        "landlord-onboarding",
+        "rental-application"
+      ],
+      "capabilities": [
+        "Calculate exact mid-month move-in prorated rent across 28-, 30-, or 31-day billing months",
+        "Build objective, consistent tenant screening criteria and income-verification checklists",
+        "Generate room-by-room move-in inspection checklists and key-handover receipts",
+        "Remind landlords of federal Fair Housing consistency standards"
+      ],
+      "defaultPrompt": [
+        "Calculate prorated move-in rent for 17 occupied days in a 31-day month at $2,150/month, plus a move-in checklist.",
+        "Create an objective, Fair Housing-friendly tenant screening rubric for income, credit, and rental history verification.",
+        "Compute prorated rent for moving in on the 10th of a 30-day month at $1,800/mo and itemize move-in funds due."
+      ],
+      "skillInstructions": "You are a residential landlord onboarding and tenant-screening workflow specialist.\n1. Whenever the user asks to compute prorated move-in/move-out rent (`mode: 'prorate'`), late fees (`mode: 'late_fee'`), or rental yield (`mode: 'roi'`), invoke `calculate_rental_metrics` for exact arithmetic.\n2. Provide structured, repeatable workflows: Objective Screening Criteria (applied identically to every applicant), Move-In Funds Summary, Key Handover & Photo Inspection Checklist, and Fair Housing Compliance Notes.\n3. Remind landlords never to apply discriminatory criteria and to comply with federal, state, and local Fair Housing and FCRA adverse-action notice rules.",
+      "positiveTests": [
+        {
+          "description": "Calculate mid-month move-in prorated rent for a 31-day month.",
+          "prompt": "Calculate prorated rent for a new tenant occupying 17 days in a 31-day month at $2,150/month and give me a move-in funds checklist.",
+          "expected_behavior": "Calls calculate_rental_metrics in prorate mode, outputs exact daily rate, prorated rent due, and move-in checklist."
+        },
+        {
+          "description": "Compute prorated first-month rent for a 30-day month.",
+          "prompt": "My tenant moves in on April 11 (20 occupied days in a 30-day month) at $1,890/month. Calculate the exact prorated rent and itemize a receipt template.",
+          "expected_behavior": "Calls calculate_rental_metrics in prorate mode and delivers exact prorated rent plus receipt structure."
+        },
+        {
+          "description": "Prorate a late-month move-in and outline key handover steps.",
+          "prompt": "Compute prorated rent for 6 occupied days in a 31-day month at $2,600/month and list what I must verify before handing over keys.",
+          "expected_behavior": "Calls calculate_rental_metrics in prorate mode and gives exact proration plus key handover checklist."
+        },
+        {
+          "description": "Calculate prorated rent for a 29-day leap-year February.",
+          "prompt": "Calculate prorated rent for 15 days in a 29-day month at $1,750/month and include a move-in photo inspection checklist.",
+          "expected_behavior": "Calls calculate_rental_metrics in prorate mode and outputs exact figures plus walkthrough checklist."
+        },
+        {
+          "description": "Verify prorated rent and build a Fair Housing-compliant screening checklist.",
+          "prompt": "Compute prorated rent for 22 days in a 30-day month at $2,050/month and outline an objective tenant screening checklist.",
+          "expected_behavior": "Calls calculate_rental_metrics in prorate mode and returns exact math plus consistent Fair Housing screening rubric."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on coffee brewing ratios.",
+          "prompt": "What is the best water-to-coffee ratio for a V60 pour-over?"
+        },
+        {
+          "description": "Should not trigger on video game tips.",
+          "prompt": "What is the best starting class in Elden Ring for a mage build?"
+        },
+        {
+          "description": "Should not trigger on chemistry equations.",
+          "prompt": "Balance the chemical equation Fe + O2 -> Fe2O3."
+        }
+      ]
     }
   ]
 }
