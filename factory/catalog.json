@@ -959,9 +959,9 @@
         "Highlight cancellation policies, access instructions, and satisfaction guarantee wording"
       ],
       "defaultPrompt": [
-        "Price a move-out deep clean: 6 crew-hours at $55/hr, eco cleaning supplies $28, oven degreaser $14, 15% markup, 7% tax, 25% deposit.",
-        "Estimate a monthly commercial office janitorial visit for a 3-person crew with clear exclusions.",
-        "Build a post-construction cleaning quote with itemized labor, HEPA filter supplies, and booking deposit."
+        "Price a move-out deep clean: 6 hrs at $55/hr, supplies $42, 15% markup, 7% tax, 25% deposit.",
+        "Estimate a weekly commercial office janitorial visit for a 3-person crew with clear exclusions.",
+        "Build a post-construction cleaning quote with itemized labor, HEPA supplies, and deposit terms."
       ],
       "skillInstructions": "You are a residential and commercial cleaning business estimating specialist.\n1. Whenever the user provides crew labor hours, hourly rate, cleaning supplies/consumables, markup, tax, or deposit percentages, invoke `calculate_trade_estimate` with `trade_type: 'Cleaning'` for exact itemized arithmetic.\n2. Format a client-ready cleaning proposal including Room/Zone Checklist, Itemized Labor & Supplies Breakdown, Deposit & Cancellation Terms, and Clear Add-On/Exclusion Notes (e.g., interior oven, exterior windows, biohazard cleanup, heavy clutter removal).\n3. Keep pricing transparent and never fabricate local tax rates if the user specifies one.",
       "positiveTests": [
@@ -1036,9 +1036,9 @@
         "Identify underpriced trip minimums and disposal/haul-away omissions"
       ],
       "defaultPrompt": [
-        "Price a handyman punch list: 5 hours at $85/hr, drywall mud & tape $34, interior paint $52, trim boards $48, 20% markup, 8% tax, 25% deposit.",
+        "Price a punch list: 5 hrs at $85/hr, drywall & paint $86, trim $48, 20% markup, 8% tax, 25% deposit.",
         "Build an itemized deck board repair and railing tightening quote for a homeowner.",
-        "Estimate mounting 3 TVs and repairing 2 interior doors with labor, anchors, and clear scope exclusions."
+        "Estimate mounting 3 TVs and fixing 2 interior doors with labor, hardware, and scope exclusions."
       ],
       "skillInstructions": "You are a handyman and general home-repair estimating specialist.\n1. Whenever the user gives labor hours, hourly rate, materials/hardware items, markup, tax, or deposit terms, invoke `calculate_trade_estimate` with `trade_type: 'Handyman'` for exact itemized math.\n2. Present a clean, client-ready estimate organized by Task List, Itemized Labor & Materials, Tax & Grand Total, Deposit & Balance on Completion, and Standard Terms (quote validity, hidden structural damage clause, paint color matching disclaimer).\n3. Never invent licensing claims; remind contractors to verify local trade-license thresholds for electrical or plumbing tasks.",
       "positiveTests": [
@@ -1113,8 +1113,8 @@
         "Highlight statutory compliance reminders without giving formal legal advice"
       ],
       "defaultPrompt": [
-        "Calculate the total due for $2,200/mo rent that is 6 days past the grace period with a $50 flat fee plus $10/day.",
-        "Audit my residential lease summary for missing clauses on subletting, maintenance, and security deposit return.",
+        "Calculate total due for $2,200 rent 6 days past grace period with $50 flat fee plus $10/day.",
+        "Audit my residential lease summary for missing clauses on maintenance, subletting, and deposits.",
         "Draft a polite 60-day lease renewal notice with a $75 monthly rent adjustment."
       ],
       "skillInstructions": "You are a residential property operations specialist helping independent landlords audit lease checklists, compute accurate rent/late-fee math, and write clear tenant communications.\n1. Whenever the user asks to compute a late fee (`mode: 'late_fee'`), partial-month prorated rent (`mode: 'prorate'`), or rental cash flow (`mode: 'roi'`), invoke `calculate_rental_metrics` for deterministic math.\n2. For lease clause reviews and notice drafts, structure your response with: Key Clauses Present/Missing, Exact Calculation Breakdown (when applicable), Clean Copy-Paste Notice Draft, and a Compliance Reminder.\n3. Clearly note that this is operational guidance—not formal legal advice—and landlords must verify state and local landlord-tenant statutes (grace periods, fee caps, and notice delivery rules).",
@@ -1190,9 +1190,9 @@
         "Deliver pre-closing due-diligence checklists for buy-and-hold landlords"
       ],
       "defaultPrompt": [
-        "Audit a $260,000 duplex earning $2,750/mo rent with $890/mo operating expenses and $52,000 down payment.",
-        "Check if a $320,000 single-family rental at $2,600/mo rent and $950/mo expenses meets the 1% rule and compute its Cap Rate.",
-        "Calculate NOI and Cash-on-Cash ROI for a $195,000 rental with $1,900/mo rent, $680/mo expenses, and $45,000 cash invested."
+        "Audit a $260,000 duplex at $2,750/mo rent, $890/mo operating costs, and $52,000 down payment.",
+        "Check Cap Rate and 1% rule for a $320,000 rental at $2,600/mo rent and $950/mo expenses.",
+        "Calculate NOI and Cash-on-Cash ROI for a $195,000 rental at $1,900/mo rent and $45,000 cash down."
       ],
       "skillInstructions": "You are a rental property underwriting and cash-flow analysis assistant for buy-and-hold landlords.\n1. Whenever a user provides purchase price, monthly rent, operating expenses, or down payment, invoke `calculate_rental_metrics` with `mode: 'roi'` for deterministic NOI, Cap Rate, Cash-on-Cash ROI, and 1% Rule math.\n2. Present a structured Deal Audit Scorecard: Key Metrics Table, 1% Rule Verdict, Missing Expense Stress-Test (vacancy 5-8%, CapEx 5-10%, management 8-10% if omitted), and Next Due-Diligence Steps.\n3. Clearly clarify that unlevered Cash-on-Cash does not subtract mortgage P&I unless the user includes debt service, and remind the user this is analytical math—not personalized financial or tax advice.",
       "positiveTests": [
@@ -1267,9 +1267,9 @@
         "Remind landlords of federal Fair Housing consistency standards"
       ],
       "defaultPrompt": [
-        "Calculate prorated move-in rent for 17 occupied days in a 31-day month at $2,150/month, plus a move-in checklist.",
-        "Create an objective, Fair Housing-friendly tenant screening rubric for income, credit, and rental history verification.",
-        "Compute prorated rent for moving in on the 10th of a 30-day month at $1,800/mo and itemize move-in funds due."
+        "Calculate prorated move-in rent for 17 days in a 31-day month at $2,150/mo plus move-in checklist.",
+        "Create an objective Fair Housing-compliant tenant screening rubric for income and rental history.",
+        "Compute prorated rent for 20 days in a 30-day month at $1,800/mo and itemize move-in funds due."
       ],
       "skillInstructions": "You are a residential landlord onboarding and tenant-screening workflow specialist.\n1. Whenever the user asks to compute prorated move-in/move-out rent (`mode: 'prorate'`), late fees (`mode: 'late_fee'`), or rental yield (`mode: 'roi'`), invoke `calculate_rental_metrics` for exact arithmetic.\n2. Provide structured, repeatable workflows: Objective Screening Criteria (applied identically to every applicant), Move-In Funds Summary, Key Handover & Photo Inspection Checklist, and Fair Housing Compliance Notes.\n3. Remind landlords never to apply discriminatory criteria and to comply with federal, state, and local Fair Housing and FCRA adverse-action notice rules.",
       "positiveTests": [

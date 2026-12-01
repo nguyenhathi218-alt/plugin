@@ -219,6 +219,10 @@ def main():
         assert len(p["shortDescription"]) <= 30, (
             f"{slug}: shortDescription exceeds 30 chars: {p['shortDescription']}"
         )
+        for idx, dp in enumerate(p["defaultPrompt"], 1):
+            assert len(dp) <= 128, (
+                f"{slug}: defaultPrompt[{idx}] exceeds 128 chars ({len(dp)}): {dp}"
+            )
         if p["affiliateUrl"].startswith("PENDING_"):
             pending_links.append((slug, p["partnerName"], p["partnerSignupUrl"]))
 
