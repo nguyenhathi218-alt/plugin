@@ -213,6 +213,9 @@ def main():
     for p in plugins:
         slug = p["slug"]
         pkg_slug = "ai-detector-pro" if slug == "ai-detector-guide" else slug
+        assert len(p["displayName"]) <= 30, (
+            f"{slug}: displayName exceeds 30 chars: {p['displayName']}"
+        )
         assert len(p["shortDescription"]) <= 30, (
             f"{slug}: shortDescription exceeds 30 chars: {p['shortDescription']}"
         )
