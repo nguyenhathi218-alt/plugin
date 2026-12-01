@@ -1,6 +1,6 @@
 {
   "name": "rental-roi-calculator",
-  "displayName": "Rental Property Cash Flow & Cap Rate Audit",
+  "displayName": "Rental ROI & Cap Rate Audit",
   "version": "1.0.2",
   "description": "Evaluate residential and small multi-family rental deals with deterministic NOI, Cap Rate, Cash-on-Cash ROI, 1% Rule screening, and operating expense stress checks.",
   "author": {

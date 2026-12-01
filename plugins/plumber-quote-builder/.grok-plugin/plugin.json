@@ -1,6 +1,6 @@
 {
   "name": "plumber-quote-builder",
-  "displayName": "Plumber Estimate & Job Quote Builder",
+  "displayName": "Plumber Quote & Bid Builder",
   "version": "1.0.2",
   "description": "Build accurate itemized plumbing job estimates with labor hours, parts markup, tax, deposit split, scope exclusions, and client-ready proposal checklists.",
   "author": {

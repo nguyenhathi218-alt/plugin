@@ -1,6 +1,6 @@
 {
   "name": "landlord-lease-helper",
-  "displayName": "Landlord Lease Review & Notice Helper",
+  "displayName": "Landlord Lease & Fee Helper",
   "version": "1.0.2",
   "description": "Audit residential lease drafts for missing clauses, calculate exact late fees and prorated rent, and draft polite, clear landlord notices and renewal letters.",
   "author": {
