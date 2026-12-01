@@ -1,0 +1,20 @@
+{
+  "name": "screen-recorder-sop",
+  "displayName": "Screen Recorder & SOP Guide",
+  "version": "1.0.2",
+  "description": "Turn product demos, classroom walkthroughs, onboarding steps, and repeatable workflows into crisp screen-recording scripts and step-by-step SOP documentation.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/screen-recorder-sop"
+  },
+  "homepage": "https://webquest.site/plugins/screen-recorder-sop",
+  "license": "MIT",
+  "keywords": [
+    "screen-recorder",
+    "sop",
+    "walkthrough",
+    "tutorial-script",
+    "onboarding"
+  ]
+}

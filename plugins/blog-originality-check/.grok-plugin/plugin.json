@@ -1,0 +1,20 @@
+{
+  "name": "blog-originality-check",
+  "displayName": "SEO Article AI & Quality Check",
+  "version": "1.0.2",
+  "description": "Audit SEO blog posts for Google E-E-A-T signals, thin AI-generated fluff, missing first-hand data, and originality risks before hitting publish.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/blog-originality-check"
+  },
+  "homepage": "https://webquest.site/plugins/blog-originality-check",
+  "license": "MIT",
+  "keywords": [
+    "seo-article",
+    "eeat",
+    "ai-checker",
+    "blog-audit",
+    "content-quality"
+  ]
+}

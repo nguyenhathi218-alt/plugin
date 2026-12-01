@@ -1,0 +1,21 @@
+{
+  "name": "essay-ai-check",
+  "displayName": "Essay AI Check & Citation Fix",
+  "version": "1.0.2",
+  "description": "Review academic essays, literature reviews, and research papers for paraphrase originality risks, unsupported claims, and APA 7 / MLA 9 / Chicago citation formatting issues.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/essay-ai-check"
+  },
+  "homepage": "https://webquest.site/plugins/essay-ai-check",
+  "license": "MIT",
+  "keywords": [
+    "essay-check",
+    "citation",
+    "plagiarism",
+    "apa",
+    "mla",
+    "academic-writing"
+  ]
+}

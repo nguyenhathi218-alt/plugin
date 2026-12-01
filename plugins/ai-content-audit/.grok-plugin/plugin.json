@@ -1,0 +1,20 @@
+{
+  "name": "ai-content-audit",
+  "displayName": "AI Content Check & Human Audit",
+  "version": "1.0.2",
+  "description": "Inspect marketing copy, LinkedIn posts, newsletters, and web pages for robotic AI cadences, generic filler, and originality risks with crisp editorial rewrites.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/ai-content-audit"
+  },
+  "homepage": "https://webquest.site/plugins/ai-content-audit",
+  "license": "MIT",
+  "keywords": [
+    "ai-content-checker",
+    "content-audit",
+    "editorial",
+    "human-writing",
+    "copywriting"
+  ]
+}

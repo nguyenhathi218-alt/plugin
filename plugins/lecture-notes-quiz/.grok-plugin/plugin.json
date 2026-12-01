@@ -1,0 +1,20 @@
+{
+  "name": "lecture-notes-quiz",
+  "displayName": "Lecture Notes & Exam Quiz Pro",
+  "version": "1.0.2",
+  "description": "Transform raw lecture transcripts, slide bullets, and dense readings into Cornell-style lecture notes, key-term glossaries, and timed mock exam quizzes.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/lecture-notes-quiz"
+  },
+  "homepage": "https://webquest.site/plugins/lecture-notes-quiz",
+  "license": "MIT",
+  "keywords": [
+    "lecture-notes",
+    "cornell-notes",
+    "exam-quiz",
+    "reading-summary",
+    "college-study"
+  ]
+}

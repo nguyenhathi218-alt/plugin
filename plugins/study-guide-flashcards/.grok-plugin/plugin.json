@@ -1,0 +1,20 @@
+{
+  "name": "study-guide-flashcards",
+  "displayName": "Study Guide & Flashcard Coach",
+  "version": "1.0.2",
+  "description": "Convert lecture notes, textbook chapters, and exam syllabi into structured study guides, active-recall flashcards, multiple-choice quizzes, and exam countdown schedules.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/study-guide-flashcards"
+  },
+  "homepage": "https://webquest.site/plugins/study-guide-flashcards",
+  "license": "MIT",
+  "keywords": [
+    "study-guide",
+    "flashcards",
+    "exam-prep",
+    "active-recall",
+    "notes"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "tutorial-video-script",
+  "displayName": "Tutorial & Demo Script Maker",
+  "version": "1.0.2",
+  "description": "Script clear software tutorials, flipped-classroom lessons, customer help videos, and async Loom-style demos with shot lists, visual cues, and crisp narration.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/tutorial-video-script"
+  },
+  "homepage": "https://webquest.site/plugins/tutorial-video-script",
+  "license": "MIT",
+  "keywords": [
+    "tutorial-script",
+    "demo-video",
+    "how-to-guide",
+    "screen-recording",
+    "training-video"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ai-detector-guide",
+  "displayName": "AI Detector & Plagiarism Guide",
+  "version": "1.0.2",
+  "description": "Audit essays, articles, and classroom assignments for AI-writing patterns, uniform sentence rhythm, repetitive phrasing, and citation gaps, with actionable human-editing checklists and verification guidance.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/ai-detector-guide"
+  },
+  "homepage": "https://webquest.site/plugins/ai-detector-guide",
+  "license": "MIT",
+  "keywords": [
+    "ai-detector",
+    "plagiarism",
+    "writing-audit",
+    "education",
+    "essay-check"
+  ]
+}
