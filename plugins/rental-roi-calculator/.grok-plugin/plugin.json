@@ -1,0 +1,20 @@
+{
+  "name": "rental-roi-calculator",
+  "displayName": "Rental Property Cash Flow & Cap Rate Audit",
+  "version": "1.0.2",
+  "description": "Evaluate residential and small multi-family rental deals with deterministic NOI, Cap Rate, Cash-on-Cash ROI, 1% Rule screening, and operating expense stress checks.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/rental-roi-calculator"
+  },
+  "homepage": "https://webquest.site/plugins/rental-roi-calculator",
+  "license": "MIT",
+  "keywords": [
+    "rental-roi",
+    "cap-rate",
+    "cash-flow-calculator",
+    "real-estate-investing",
+    "landlord-accounting"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "tenant-screening-guide",
+  "displayName": "Landlord Move-In & Rent Proration Helper",
+  "version": "1.0.2",
+  "description": "Streamline Fair Housing-compliant tenant screening checklists, move-in walkthrough templates, and exact prorated first-month rent calculations for residential landlords.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/tenant-screening-guide"
+  },
+  "homepage": "https://webquest.site/plugins/tenant-screening-guide",
+  "license": "MIT",
+  "keywords": [
+    "tenant-screening",
+    "rent-proration",
+    "move-in-checklist",
+    "landlord-onboarding",
+    "rental-application"
+  ]
+}

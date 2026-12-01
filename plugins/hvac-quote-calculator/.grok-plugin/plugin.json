@@ -1,0 +1,20 @@
+{
+  "name": "hvac-quote-calculator",
+  "displayName": "HVAC Service Quote & Load Estimator",
+  "version": "1.0.2",
+  "description": "Prepare accurate HVAC repair, coil cleaning, thermostat, and replacement quotes with itemized labor, parts markup, tax, deposit terms, and commissioning checklists.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/hvac-quote-calculator"
+  },
+  "homepage": "https://webquest.site/plugins/hvac-quote-calculator",
+  "license": "MIT",
+  "keywords": [
+    "hvac-quote",
+    "hvac-estimate",
+    "air-conditioning-bid",
+    "contractor-pricing",
+    "field-service"
+  ]
+}

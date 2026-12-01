@@ -1,0 +1,20 @@
+{
+  "name": "landlord-lease-helper",
+  "displayName": "Landlord Lease Review & Notice Helper",
+  "version": "1.0.2",
+  "description": "Audit residential lease drafts for missing clauses, calculate exact late fees and prorated rent, and draft polite, clear landlord notices and renewal letters.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/landlord-lease-helper"
+  },
+  "homepage": "https://webquest.site/plugins/landlord-lease-helper",
+  "license": "MIT",
+  "keywords": [
+    "landlord-lease",
+    "rental-agreement",
+    "late-fee-calculator",
+    "tenant-notice",
+    "property-management"
+  ]
+}

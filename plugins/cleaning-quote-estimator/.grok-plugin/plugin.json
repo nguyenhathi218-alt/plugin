@@ -1,0 +1,20 @@
+{
+  "name": "cleaning-quote-estimator",
+  "displayName": "House & Commercial Cleaning Quote Helper",
+  "version": "1.0.2",
+  "description": "Price residential deep cleans, move-out turnovers, and commercial janitorial bids with crew hours, supply costs, markup, tax, deposit terms, and room-by-room checklists.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/cleaning-quote-estimator"
+  },
+  "homepage": "https://webquest.site/plugins/cleaning-quote-estimator",
+  "license": "MIT",
+  "keywords": [
+    "cleaning-quote",
+    "janitorial-bid",
+    "house-cleaning-estimate",
+    "maid-service-pricing",
+    "commercial-cleaning"
+  ]
+}

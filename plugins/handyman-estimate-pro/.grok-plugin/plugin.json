@@ -1,0 +1,20 @@
+{
+  "name": "handyman-estimate-pro",
+  "displayName": "Handyman & Contractor Bid Estimator",
+  "version": "1.0.2",
+  "description": "Bundle multi-task handyman punch lists, drywall repairs, carpentry, and general contractor bids with exact labor, materials markup, tax, deposit split, and scope terms.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/handyman-estimate-pro"
+  },
+  "homepage": "https://webquest.site/plugins/handyman-estimate-pro",
+  "license": "MIT",
+  "keywords": [
+    "handyman-estimate",
+    "contractor-bid",
+    "punch-list-quote",
+    "home-repair-pricing",
+    "job-quote"
+  ]
+}

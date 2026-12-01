@@ -1,0 +1,20 @@
+{
+  "name": "plumber-quote-builder",
+  "displayName": "Plumber Estimate & Job Quote Builder",
+  "version": "1.0.2",
+  "description": "Build accurate itemized plumbing job estimates with labor hours, parts markup, tax, deposit split, scope exclusions, and client-ready proposal checklists.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/plumber-quote-builder"
+  },
+  "homepage": "https://webquest.site/plugins/plumber-quote-builder",
+  "license": "MIT",
+  "keywords": [
+    "plumbing-quote",
+    "contractor-estimate",
+    "plumber-bid",
+    "job-costing",
+    "home-service"
+  ]
+}
