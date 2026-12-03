@@ -203,6 +203,9 @@ PRIMARY_MCP_TOOL = {
     "ebook-kindle-converter": "calculate_media_conversion",
     "audio-codec-optimizer": "calculate_media_conversion",
     "pdf-media-compress-guide": "calculate_media_conversion",
+    "kdp-book-outline-coach": "plan_book_kdp_specs",
+    "novel-chapter-pacing": "plan_book_kdp_specs",
+    "ebook-launch-planner": "plan_book_kdp_specs",
 }
 
 

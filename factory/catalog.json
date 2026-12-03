@@ -1852,6 +1852,237 @@
           "prompt": "Summarize the main economic causes of the 1929 stock market crash."
         }
       ]
+    },
+    {
+      "slug": "kdp-book-outline-coach",
+      "displayName": "KDP Book Outline & Royalty",
+      "shortDescription": "KDP spine, print & royalty",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Inkfluence AI",
+      "partnerSignupUrl": "https://inkfluence-ai.tolt.io/",
+      "affiliateUrl": "https://www.inkfluenceai.com/?ref=nguyenzr",
+      "ctaText": "Draft structured chapters, export formatted EPUB/PDF books, and publish faster with Inkfluence AI",
+      "iconColor": "#9333EA",
+      "iconAccent": "#D8B4FE",
+      "iconGlyph": "KD",
+      "longDescription": "Plan Amazon KDP nonfiction and fiction books with deterministic page counts, exact spine widths (inches/mm), printing cost estimates, 60% paperback / 70% eBook royalties, and structured chapter outlines.",
+      "keywords": [
+        "kdp-royalty-calculator",
+        "book-outline-planner",
+        "kdp-spine-width",
+        "self-publishing-kdp",
+        "paperback-print-cost"
+      ],
+      "capabilities": [
+        "Calculate Amazon KDP estimated page count and exact spine width in inches and millimeters",
+        "Compute paperback printing cost, break-even list price, 60% paperback royalty, and 70%/35% eBook royalty",
+        "Generate balanced chapter word budgets and day-by-day drafting milestones",
+        "Deliver KDP cover-bleed and pre-upload formatting checklists"
+      ],
+      "defaultPrompt": [
+        "Plan a 65,000-word, 12-chapter 6x9 cream paperback at $16.99 (eBook $5.99) writing 1,250 words/day.",
+        "Calculate KDP spine width, print cost, and royalties for a 45,000-word 5.5x8.5 white-paper book at $12.99.",
+        "How many sales at $14.99 paperback or $4.99 eBook reach $1,000 profit for a 55,000-word book?"
+      ],
+      "skillInstructions": "You are an Amazon KDP book-planning and self-publishing specifications coach.\n1. Whenever an author shares target word count, chapter count, trim size, paper type, or list prices, invoke `plan_book_kdp_specs` for deterministic page count, spine width, printing cost, royalty math, and milestone dates.\n2. Present a clear KDP Publishing Blueprint: Physical Specs (trim size, estimated pages, spine width in inches & mm, spine-text eligibility), Royalty & Break-Even Table (paperback 60% vs eBook 70%/35%), Chapter Outline Budget, and Pre-Upload Checklist.\n3. Remind authors to verify final printing fees and cover templates against their exact formatted PDF page count inside Amazon KDP before publishing.",
+      "positiveTests": [
+        {
+          "description": "Plan a 65,000-word 6x9 nonfiction KDP book with royalties and spine width.",
+          "prompt": "Plan a 65,000-word, 12-chapter 6x9 cream paperback priced at $16.99 (eBook $5.99) at 1,250 words per day.",
+          "expected_behavior": "Calls plan_book_kdp_specs and outputs exact page count, spine width, print cost, 60% paperback and 70% eBook royalties, and schedule."
+        },
+        {
+          "description": "Compute KDP specs for a shorter 30,000-word white-paper guide.",
+          "prompt": "Calculate page count, spine width, and minimum break-even price for a 30,000-word, 8-chapter 6x9 white paperback priced at $11.99.",
+          "expected_behavior": "Calls plan_book_kdp_specs with paper_type white and delivers exact printing cost, break-even price, and royalty breakdown."
+        },
+        {
+          "description": "Compare paperback vs eBook sales needed to reach $1,000 profit.",
+          "prompt": "For a 55,000-word 5.5x8.5 cream book priced at $14.99 paperback and $4.99 eBook, how many sales of each do I need for $1,000 in royalties?",
+          "expected_behavior": "Calls plan_book_kdp_specs and reports salesFor1000UsdProfit for both paperback and eBook alongside full cover specs."
+        },
+        {
+          "description": "Estimate color-interior workbook print cost and royalty margin.",
+          "prompt": "Check printing cost and royalty margin for a 22,000-word 8.5x11 color workbook with 10 chapters priced at $24.99.",
+          "expected_behavior": "Calls plan_book_kdp_specs with trim_size 8.5x11 and paper_type color and flags exact printing cost and net royalty."
+        },
+        {
+          "description": "Check KDP spine text eligibility for a short 18,000-word novella.",
+          "prompt": "Will an 18,000-word 6x9 cream book have enough pages for spine text on KDP? Price it at $9.99 paperback and $2.99 eBook.",
+          "expected_behavior": "Calls plan_book_kdp_specs, checks spineTextEligible against the 79-page rule, and outputs full checklist."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on HVAC quotes.",
+          "prompt": "Estimate 4 hours of HVAC labor at $130/hr with $250 in parts and 8% tax."
+        },
+        {
+          "description": "Should not trigger on SRT subtitle timing.",
+          "prompt": "Check CPS reading speed on this English SRT caption file for Spanish dubbing."
+        },
+        {
+          "description": "Should not trigger on SQL queries.",
+          "prompt": "Write a PostgreSQL query to find duplicate emails in a users table."
+        }
+      ]
+    },
+    {
+      "slug": "novel-chapter-pacing",
+      "displayName": "Novel Chapter & Word Planner",
+      "shortDescription": "Chapter word & draft pacing",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Inkfluence AI",
+      "partnerSignupUrl": "https://inkfluence-ai.tolt.io/",
+      "affiliateUrl": "https://www.inkfluenceai.com/?ref=nguyenzr",
+      "ctaText": "Organize book outlines, draft chapters consistently, and format manuscripts with Inkfluence AI",
+      "iconColor": "#BE185D",
+      "iconAccent": "#F9A8D4",
+      "iconGlyph": "NP",
+      "longDescription": "Structure fiction novels with deterministic chapter word budgets, 3-act/4-act pacing milestones, daily drafting schedules, revision buffers, and paperback page-count projections.",
+      "keywords": [
+        "novel-chapter-pacing",
+        "fiction-word-budget",
+        "writing-schedule-calculator",
+        "book-draft-milestones",
+        "author-productivity"
+      ],
+      "capabilities": [
+        "Split any target novel word count cleanly across chapters with exact average chapter budgets",
+        "Calculate realistic draft completion days, weeks, 25%/50%/75%/100% milestones, and revision buffer",
+        "Project trade paperback page count and spine width across 5x8, 5.5x8.5, and 6x9 trim sizes",
+        "Map Act 1, Midpoint, Act 2, and Climax scene targets onto your word budget"
+      ],
+      "defaultPrompt": [
+        "Plan chapter word budgets and milestones for an 85,000-word, 25-chapter thriller at 1,500 words/day.",
+        "How many days and chapters do I need for a 100,000-word fantasy novel writing 1,200 words/day?",
+        "Break a 70,000-word romance novel into 20 chapters with 5.5x8.5 paperback page projections."
+      ],
+      "skillInstructions": "You are a fiction developmental editor and novel-drafting pacing planner.\n1. Whenever an author provides a target novel word count, chapter count, or daily writing pace, invoke `plan_book_kdp_specs` to compute exact average words per chapter, draft days/weeks, revision buffer, milestone schedule, and physical book page count.\n2. Present a structured Novel Pacing Blueprint: Chapter Word Budget, Three-Act Word Allocation (Act 1: 25%, Act 2: 50%, Act 3: 25%), Drafting & Revision Timeline, and Physical Book Preview.\n3. Offer practical, motivating pacing adjustments if the daily target or chapter length looks uneven for the chosen genre.",
+      "positiveTests": [
+        {
+          "description": "Plan an 85,000-word, 25-chapter thriller at 1,500 words per day.",
+          "prompt": "Calculate chapter word budgets, milestone dates, and 5.5x8.5 paperback page count for an 85,000-word, 25-chapter thriller writing 1,500 words/day.",
+          "expected_behavior": "Calls plan_book_kdp_specs and outputs average words per chapter, drafting/revision timeline, and physical book specs."
+        },
+        {
+          "description": "Schedule a 100,000-word epic fantasy manuscript at 1,200 words/day.",
+          "prompt": "Build a writing milestone schedule and 30-chapter word budget for a 100,000-word 6x9 fantasy novel at 1,200 words/day.",
+          "expected_behavior": "Calls plan_book_kdp_specs and returns exact draft weeks, 25/50/75/100% milestones, and revision buffer."
+        },
+        {
+          "description": "Map a 70,000-word contemporary romance novel into 20 chapters.",
+          "prompt": "Split a 70,000-word romance novel into 20 chapters at 1,000 words/day and check 5x8 paperback page count.",
+          "expected_behavior": "Calls plan_book_kdp_specs with trim_size 5x8 and delivers chapter budget and act structure."
+        },
+        {
+          "description": "Plan a fast 50,000-word NaNoWriMo 30-day sprint.",
+          "prompt": "Plan a 50,000-word, 16-chapter novel sprint at 1,667 words/day with revision buffer and 5.5x8.5 print preview.",
+          "expected_behavior": "Calls plan_book_kdp_specs and confirms 30-day first draft timeline plus post-draft editing days."
+        },
+        {
+          "description": "Budget a 40,000-word middle-grade adventure book.",
+          "prompt": "Create a 15-chapter word budget and writing timeline for a 40,000-word middle-grade novel at 800 words/day.",
+          "expected_behavior": "Calls plan_book_kdp_specs and presents age-appropriate chapter lengths and draft calendar."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on video bitrate compression.",
+          "prompt": "Compress a 600-second MOV video under 25 MB for Discord."
+        },
+        {
+          "description": "Should not trigger on landlord rent proration.",
+          "prompt": "Calculate prorated rent for 17 days in a 31-day month at $2,200/mo."
+        },
+        {
+          "description": "Should not trigger on quadratic equations.",
+          "prompt": "Solve 5x^2 - 20x + 15 = 0 step by step."
+        }
+      ]
+    },
+    {
+      "slug": "ebook-launch-planner",
+      "displayName": "Self-Publish eBook Planner",
+      "shortDescription": "eBook pricing & launch math",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Inkfluence AI",
+      "partnerSignupUrl": "https://inkfluence-ai.tolt.io/",
+      "affiliateUrl": "https://www.inkfluenceai.com/?ref=nguyenzr",
+      "ctaText": "Turn your eBook outline into publish-ready EPUB, DOCX, and PDF downloads with Inkfluence AI",
+      "iconColor": "#0D9488",
+      "iconAccent": "#5EEAD4",
+      "iconGlyph": "EL",
+      "longDescription": "Plan indie eBook and paperback launches with exact 70% vs 35% royalty tier math, unit-sales targets for $1,000 profit, writing-to-launch timelines, and Gumroad/KDP release checklists.",
+      "keywords": [
+        "ebook-launch-planner",
+        "self-publishing-pricing",
+        "ebook-royalty-math",
+        "indie-author-launch",
+        "digital-book-pricing"
+      ],
+      "capabilities": [
+        "Compare 70% ($2.99-$9.99) vs 35% KDP eBook royalty tiers and delivery-fee deductions",
+        "Calculate exact unit sales needed to reach $1,000 net profit across eBook and paperback formats",
+        "Build end-to-end draft, editing, formatting, and launch countdown timelines",
+        "Provide pre-launch metadata, cover-sizing, and direct-sales checklist items"
+      ],
+      "defaultPrompt": [
+        "Compare $2.99 vs $7.99 eBook royalties and sales needed for $1,000 on my 35,000-word guide.",
+        "Build a writing-to-launch timeline and pricing plan for a 45,000-word business eBook at $6.99.",
+        "Check royalties and paperback bundle math for a 50,000-word creator handbook priced at $9.99 eBook."
+      ],
+      "skillInstructions": "You are an independent eBook pricing and self-publishing launch strategist.\n1. Whenever an author asks to price an eBook, compare eBook vs paperback margins, estimate unit sales for revenue goals, or map a launch schedule, call `plan_book_kdp_specs` for deterministic royalty, break-even, and timeline math.\n2. Present a Launch Economics Summary: eBook Royalty Tier & Net Per Sale, Paperback Print-Bundle Margin, Unit-Sales Target for $1,000 Profit, Draft-to-Launch Calendar, and Pre-Launch Asset Checklist (EPUB validation, blurb, categories, ARC readers).\n3. Note explicitly that pricing below $2.99 or above $9.99 on KDP drops the royalty rate from 70% to 35%.",
+      "positiveTests": [
+        {
+          "description": "Evaluate eBook pricing at $6.99 and paperback at $15.99 for a 45,000-word business book.",
+          "prompt": "Plan launch pricing, royalties, and a 1,000-word/day schedule for a 45,000-word, 10-chapter business eBook priced at $6.99 (paperback $15.99).",
+          "expected_behavior": "Calls plan_book_kdp_specs and reports 70% eBook royalty, paperback margin, sales for $1,000, and launch timeline."
+        },
+        {
+          "description": "Show royalty drop when pricing an eBook at $12.99 vs $9.99.",
+          "prompt": "Check my KDP eBook royalty tier and profit per sale if I price a 40,000-word niche guide at $12.99 eBook and $19.99 paperback.",
+          "expected_behavior": "Calls plan_book_kdp_specs, flags the 35% tier at $12.99, and explains the $2.99-$9.99 70% sweet spot."
+        },
+        {
+          "description": "Calculate unit sales for $1,000 profit on a short 25,000-word playbook.",
+          "prompt": "How many copies of a 25,000-word, 8-chapter playbook at $4.99 eBook or $12.99 paperback do I need to sell to earn $1,000?",
+          "expected_behavior": "Calls plan_book_kdp_specs and returns exact unit targets plus launch checklist."
+        },
+        {
+          "description": "Build a writing-to-launch timeline for a 60,000-word creator handbook.",
+          "prompt": "Map a draft-to-launch schedule for a 60,000-word, 12-chapter handbook at 1,500 words/day priced at $7.99 eBook and $16.99 paperback.",
+          "expected_behavior": "Calls plan_book_kdp_specs and delivers milestone dates, revision days, and full launch checklist."
+        },
+        {
+          "description": "Check entry-level $2.99 eBook promo pricing math.",
+          "prompt": "Calculate exact KDP eBook net royalty and sales for $1,000 profit on a 35,000-word guide priced at $2.99 eBook.",
+          "expected_behavior": "Calls plan_book_kdp_specs, confirms 70% tier eligibility at $2.99 minus delivery fee, and outputs exact unit math."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on audio podcast encoding.",
+          "prompt": "Calculate the MP3 file size for a 60-minute mono podcast at 96 kbps."
+        },
+        {
+          "description": "Should not trigger on academic citations.",
+          "prompt": "Format an APA 7 citation for a 2024 Harvard Business Review article."
+        },
+        {
+          "description": "Should not trigger on cooking recipes.",
+          "prompt": "Give me a quick 20-minute weeknight stir-fry sauce recipe."
+        }
+      ]
     }
   ]
 }

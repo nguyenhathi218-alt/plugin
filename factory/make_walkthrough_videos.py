@@ -213,6 +213,40 @@ DEMOS = [
             },
         ],
     },
+    {
+        "filename": "book-kdp-planner.mp4",
+        "title": "KDP Book Spine, Royalty & Chapter Pacing — Live MCP Walkthrough",
+        "slug": "kdp-book-outline-coach",
+        "tool": "plan_book_kdp_specs",
+        "cases": [
+            {
+                "label": "Test Case 1 / 2 — 65,000-Word Nonfiction 6x9 KDP Paperback & eBook Math",
+                "prompt": "Plan a 65,000-word, 12-chapter 6x9 cream paperback priced at $16.99 (eBook $5.99) at 1,250 words/day.",
+                "args": {
+                    "target_words": 65000,
+                    "chapters": 12,
+                    "trim_size": "6x9",
+                    "paper_type": "cream",
+                    "list_price_usd": 16.99,
+                    "ebook_price_usd": 5.99,
+                    "words_per_day": 1250,
+                },
+            },
+            {
+                "label": "Test Case 2 / 2 — 85,000-Word Fiction Novel 5.5x8.5 Chapter Word Budget",
+                "prompt": "Calculate page count, spine width, chapter budget, and royalties for an 85,000-word, 25-chapter 5.5x8.5 novel at $14.99.",
+                "args": {
+                    "target_words": 85000,
+                    "chapters": 25,
+                    "trim_size": "5.5x8.5",
+                    "paper_type": "cream",
+                    "list_price_usd": 14.99,
+                    "ebook_price_usd": 4.99,
+                    "words_per_day": 1500,
+                },
+            },
+        ],
+    },
 ]
 
 
