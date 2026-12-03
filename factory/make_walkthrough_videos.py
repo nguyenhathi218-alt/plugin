@@ -155,6 +155,64 @@ DEMOS = [
             },
         ],
     },
+    {
+        "filename": "subtitle-timing-qa.mp4",
+        "title": "Subtitle Timing & Multilingual Dubbing QA — Live MCP Walkthrough",
+        "slug": "video-subtitle-translator",
+        "tool": "analyze_subtitle_timing",
+        "cases": [
+            {
+                "label": "Test Case 1 / 2 — SRT Caption CPS & EN->ES Expansion Audit",
+                "prompt": "Audit this 3-cue English SRT block for Spanish dubbing and 17 CPS readability limits.",
+                "args": {
+                    "srt_or_lines": "1\n00:00:00,500 --> 00:00:03,000\nWelcome back! Today we are setting up our automated caption workflow.\n\n2\n00:00:03,200 --> 00:00:05,200\nWatch how quickly German or Spanish translations expand past readable subtitle speed limits.\n\n3\n00:00:05,500 --> 00:00:08,500\nKeep each line under 42 characters so mobile viewers stay engaged.",
+                    "source_lang": "EN",
+                    "target_lang": "ES",
+                    "max_cps": 17,
+                },
+            },
+            {
+                "label": "Test Case 2 / 2 — YouTube EN->DE Dubbing Pacing Check",
+                "prompt": "Check German dubbing expansion risk for these 2 dialogue lines at 16 CPS max.",
+                "args": {
+                    "srt_or_lines": "1\n00:00:10,000 --> 00:00:13,000\nClick Export and choose 1080p MP4 with burned-in captions.\n\n2\n00:00:13,500 --> 00:00:16,000\nAlways preview timing sync before publishing multilingual tracks.",
+                    "source_lang": "EN",
+                    "target_lang": "DE",
+                    "max_cps": 16,
+                },
+            },
+        ],
+    },
+    {
+        "filename": "media-conversion-calc.mp4",
+        "title": "Media Bitrate, Compression & eBook Format Calc — Live MCP Walkthrough",
+        "slug": "video-bitrate-converter",
+        "tool": "calculate_media_conversion",
+        "cases": [
+            {
+                "label": "Test Case 1 / 2 — 10-Min Video Target 25MB Discord Bitrate Math",
+                "prompt": "Calculate exact video bitrate and FFmpeg flags to compress a 600-second MP4 under 25 MB for Discord.",
+                "args": {
+                    "mode": "compress",
+                    "duration_seconds": 600,
+                    "audio_bitrate_kbps": 96,
+                    "source_format": "MOV",
+                    "target_device": "Discord 25MB",
+                    "target_size_mb": 25,
+                },
+            },
+            {
+                "label": "Test Case 2 / 2 — eBook EPUB to Kindle Compatibility & Size Audit",
+                "prompt": "Check EPUB compatibility for Kindle Send-to-Kindle on a 42 MB illustrated book file.",
+                "args": {
+                    "mode": "ebook",
+                    "source_format": "EPUB",
+                    "target_device": "Kindle",
+                    "source_size_mb": 42,
+                },
+            },
+        ],
+    },
 ]
 
 

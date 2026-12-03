@@ -1313,6 +1313,545 @@
           "prompt": "Balance the chemical equation Fe + O2 -> Fe2O3."
         }
       ]
+    },
+    {
+      "slug": "video-subtitle-translator",
+      "displayName": "Video Subtitle & Timing QA",
+      "shortDescription": "Subtitle timing & CPS audit",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Submagic",
+      "partnerSignupUrl": "https://affiliate.submagic.co/",
+      "affiliateUrl": "https://www.submagic.co/auto-subtitle-generator?via=nguy-n-a4310a",
+      "ctaText": "Generate synchronized multilingual captions and dynamic subtitles automatically with Submagic",
+      "iconColor": "#E11D48",
+      "iconAccent": "#FDA4AF",
+      "iconGlyph": "VS",
+      "longDescription": "Audit SRT/VTT subtitle readability, compute exact characters-per-second (CPS) pacing, forecast multilingual expansion ratios, and tighten captions for global video localization.",
+      "keywords": [
+        "video-subtitle-translator",
+        "subtitle-timing",
+        "srt-cps-audit",
+        "video-localization",
+        "caption-readability"
+      ],
+      "capabilities": [
+        "Parse SRT/VTT timestamps and measure exact per-cue characters per second (CPS)",
+        "Forecast multilingual text expansion (EN to ES, DE, FR, PT, JA, ZH) before translation",
+        "Flag lines exceeding 42 characters and cues exceeding broadcast reading speed limits",
+        "Rewrite dense subtitle cues into crisp, two-line mobile-friendly captions"
+      ],
+      "defaultPrompt": [
+        "Audit this English SRT block for Spanish localization and flag cues exceeding 17 CPS.",
+        "Check EN-to-DE subtitle expansion risk and shorten lines over 42 characters.",
+        "Measure caption reading speed for my 3-cue VTT intro and suggest tighter phrasing."
+      ],
+      "skillInstructions": "You are a multilingual video localization and subtitle QA specialist.\n1. Whenever the user provides SRT/VTT captions or video dialogue lines for translation or timing review, invoke `analyze_subtitle_timing` with the source language, target language, and max CPS threshold (default 17).\n2. Present a clear Localization Timing Report: Summary Metrics (cue count, average source CPS, projected target CPS, expansion ratio, risk level), Cue-by-Cue Flag Table, and Condensed Rewrites for any cues exceeding CPS or 42-character line limits.\n3. Keep timestamp alignment intact when proposing translated or tightened subtitle lines.",
+      "positiveTests": [
+        {
+          "description": "Audit English SRT captions for Spanish localization and 17 CPS readability.",
+          "prompt": "Audit this English SRT for Spanish translation at 17 CPS max:\n1\n00:00:00,500 --> 00:00:03,000\nWelcome back! Today we are setting up our automated caption workflow.\n\n2\n00:00:03,200 --> 00:00:05,200\nWatch how quickly translations expand past readable subtitle speed limits.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->ES and max_cps 17, returns per-cue CPS, expansion ratio, violations, and tightened caption rewrites."
+        },
+        {
+          "description": "Forecast German text expansion risk on product tutorial captions.",
+          "prompt": "Check EN to DE subtitle expansion for these cues at 16 CPS:\n1\n00:00:01,000 --> 00:00:03,500\nClick Export and choose 1080p MP4 with crisp burned-in captions.\n\n2\n00:00:04,000 --> 00:00:06,200\nAlways preview sync before publishing multilingual tracks.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->DE and reports +22% expansion, projected target CPS, and condensing edits."
+        },
+        {
+          "description": "Evaluate French subtitle pacing on un-timestamped dialogue lines.",
+          "prompt": "Check EN to FR subtitle pacing and 42-char line limits for these spoken lines:\nToday I will show you three quick ways to cut editing time in half.\nFirst, import your raw clips and generate clean chapter markers.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->FR, estimates cue windows, flags overlength lines, and proposes balanced two-line splits."
+        },
+        {
+          "description": "Audit Japanese subtitle contraction and reading speed at 13 CPS.",
+          "prompt": "Analyze these English captions for Japanese localization with a 13 CPS max threshold:\n1\n00:00:05,000 --> 00:00:08,000\nSubscribe for weekly creator workflows and video production breakdowns.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->JA and max_cps 13, reporting contraction ratio and timing summary."
+        },
+        {
+          "description": "Inspect Portuguese marketing video SRT captions for mobile line breaks.",
+          "prompt": "Check EN to PT subtitle timing and line length on this SRT:\n1\n00:00:00,000 --> 00:00:02,400\nStop losing international viewers because your subtitles flash by way too fast on phones.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->PT, flags high CPS and >42-char line warning, and provides concise two-line rewrite."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on SQL indexing questions.",
+          "prompt": "What is the difference between a B-tree index and a hash index in PostgreSQL?"
+        },
+        {
+          "description": "Should not trigger on travel packing checklists.",
+          "prompt": "What should I pack for a 5-day autumn trip to Kyoto?"
+        },
+        {
+          "description": "Should not trigger on baking substitutions.",
+          "prompt": "Can I substitute Greek yogurt for sour cream in banana bread?"
+        }
+      ]
+    },
+    {
+      "slug": "youtube-dubbing-script",
+      "displayName": "YouTube Dubbing Script Prep",
+      "shortDescription": "Multilingual dub pacing tool",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Submagic",
+      "partnerSignupUrl": "https://affiliate.submagic.co/",
+      "affiliateUrl": "https://submagic.co/?via=nguy-n-a4310a",
+      "ctaText": "Auto-caption, localize, and polish multilingual short-form and YouTube clips with Submagic",
+      "iconColor": "#DC2626",
+      "iconAccent": "#FCA5A5",
+      "iconGlyph": "YD",
+      "longDescription": "Adapt YouTube narration and multi-language audio tracks by computing deterministic language expansion ratios, dubbing overrun risks, and time-aligned condensed script rewrites.",
+      "keywords": [
+        "youtube-dubbing",
+        "multilingual-audio",
+        "video-translation-script",
+        "lip-sync-pacing",
+        "creator-localization"
+      ],
+      "capabilities": [
+        "Quantify EN-to-ES/DE/FR/PT/JA/ZH script expansion and dubbing overrun risk per segment",
+        "Calculate exact cue durations and characters-per-second pacing from SRT or script lines",
+        "Condense verbose narration so translated voiceovers stay locked to original B-roll cuts",
+        "Produce creator-ready voice-actor and multi-track dubbing checklists"
+      ],
+      "defaultPrompt": [
+        "Prep my YouTube intro SRT for Spanish dubbing and tighten cues that overrun timing.",
+        "Check German dubbing expansion risk for these 4 narration segments at 16 CPS.",
+        "Adapt this English YouTube Shorts script for French voiceover without losing pacing."
+      ],
+      "skillInstructions": "You are a YouTube multi-language audio (MLA) and dubbing script adaptation editor.\n1. Whenever a creator supplies a YouTube transcript, SRT block, or dialogue lines to prepare for foreign-language dubbing, invoke `analyze_subtitle_timing` with the source language, target language, and target CPS cap.\n2. Output a Dubbing Sync Audit showing expansion ratio, High/Moderate/Low overrun risk, which cues will run long in the target language, and tightened English or translated voiceover phrasing that preserves natural cadence and visual cut sync.\n3. Remind creators to leave breath pauses (100-200ms) around visual transitions.",
+      "positiveTests": [
+        {
+          "description": "Prepare a YouTube intro SRT for Spanish multi-language dubbing.",
+          "prompt": "Prep this YouTube intro SRT for Spanish dubbing (max 16 CPS) and flag overrun segments:\n1\n00:00:00,000 --> 00:00:02,800\nIn the next five minutes I will show you how we doubled retention on every upload.\n\n2\n00:00:03,000 --> 00:00:05,500\nStick around until step three because that is where most channels drop off.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->ES and max_cps 16, identifies overrun cues, and provides tightened dubbing script lines."
+        },
+        {
+          "description": "Audit German dubbing pacing for a tech review segment.",
+          "prompt": "Check German dubbing expansion risk for this English YouTube segment at 15 CPS:\n1\n00:00:12,000 --> 00:00:15,000\nThis microphone rejects background fan noise without muddying vocal clarity.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->DE and max_cps 15, outputs expansion percentage and sync recommendations."
+        },
+        {
+          "description": "Adapt a fast-paced Shorts script for French voiceover.",
+          "prompt": "Audit EN to FR dubbing speed for these YouTube Shorts lines:\nStop editing captions by hand for two hours every night.\nUse time-aligned templates so your hook lands inside the first two seconds.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->FR and produces tightened French-ready pacing adjustments."
+        },
+        {
+          "description": "Check Portuguese dubbing sync for a tutorial outro.",
+          "prompt": "Check EN to PT dubbing pacing for this SRT outro:\n1\n00:04:10,000 --> 00:04:13,200\nDownload the checklist linked below and let me know which workflow you want next.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->PT and gives expansion metrics plus dub-safe timing notes."
+        },
+        {
+          "description": "Evaluate Korean dubbing contraction for an educational explainer.",
+          "prompt": "Analyze EN to KO dubbing pacing on this SRT clip:\n1\n00:01:00,000 --> 00:01:03,500\nCompound interest accelerates dramatically once your reinvested dividends pass year ten.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->KO and reports contraction ratio and pacing guidance."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on gardening advice.",
+          "prompt": "How often should I water indoor monstera plants during winter?"
+        },
+        {
+          "description": "Should not trigger on Docker networking.",
+          "prompt": "How do I expose port 8080 from a Docker container to localhost?"
+        },
+        {
+          "description": "Should not trigger on history trivia.",
+          "prompt": "When was the printing press invented by Johannes Gutenberg?"
+        }
+      ]
+    },
+    {
+      "slug": "srt-caption-qa-check",
+      "displayName": "SRT & VTT Caption Timing QA",
+      "shortDescription": "SRT/VTT speed & line QA",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Submagic",
+      "partnerSignupUrl": "https://affiliate.submagic.co/",
+      "affiliateUrl": "https://www.submagic.co/auto-subtitle-generator?via=nguy-n-a4310a",
+      "ctaText": "Create broadcast-clean auto subtitles and export styled captions in minutes with Submagic",
+      "iconColor": "#EA580C",
+      "iconAccent": "#FDBA74",
+      "iconGlyph": "SR",
+      "longDescription": "Inspect SRT and WebVTT caption files for reading-speed violations (CPS), >42-character line overflows, short-cue flicker, and accessibility formatting issues before publishing.",
+      "keywords": [
+        "srt-qa",
+        "vtt-caption-check",
+        "subtitle-cps-calculator",
+        "closed-caption-accessibility",
+        "netflix-subtitle-rules"
+      ],
+      "capabilities": [
+        "Parse raw SRT or WebVTT timestamps and compute deterministic CPS per cue",
+        "Detect lines exceeding the 42-character broadcast/accessibility readability cap",
+        "Spot cramped cues that flash too quickly for viewers to finish reading",
+        "Deliver clean, balanced two-line SRT/VTT fixes ready to paste back into your editor"
+      ],
+      "defaultPrompt": [
+        "Run a 17 CPS and 42-char line-length QA check on my SRT caption file excerpt.",
+        "Audit these WebVTT cues for accessibility reading speed and suggest balanced line breaks.",
+        "Find which SRT cues exceed 15 CPS and rewrite them cleanly without changing timestamps."
+      ],
+      "skillInstructions": "You are a closed-caption and subtitle quality-assurance (QA) technician.\n1. Whenever a user pastes SRT or WebVTT captions (or spoken caption lines), call `analyze_subtitle_timing` (set `source_lang` and `target_lang` to the same language such as `EN`->`EN` for monolingual QA, or specify both for translated QA).\n2. Report exact Pass/Fail counts for CPS violations and >42-character line overflows, highlight the worst offending cue indices, and output corrected SRT/VTT cue blocks with balanced two-line breaks.\n3. Follow standard accessibility norms: max 42 characters per line, max 2 lines per cue, 15–17 CPS for general audiences, and clean sentence punctuation.",
+      "positiveTests": [
+        {
+          "description": "Run a monolingual English SRT QA check at 17 CPS.",
+          "prompt": "Run a 17 CPS and 42-char QA check on this English SRT:\n1\n00:00:00,200 --> 00:00:02,000\nHere is a super long single subtitle line that contains way too many characters for two seconds.\n\n2\n00:00:02,200 --> 00:00:04,800\nClean short captions boost viewer completion rates.",
+          "expected_behavior": "Calls analyze_subtitle_timing with EN->EN and max_cps 17, flags cue 1 for CPS and >42-char overflow, and provides fixed SRT."
+        },
+        {
+          "description": "Check WebVTT cues against a strict 15 CPS accessibility limit.",
+          "prompt": "Audit these WebVTT captions against a strict 15 CPS accessibility threshold:\n00:00:01.000 --> 00:00:03.500\nOpen Preferences, select Captions, and toggle high-contrast text backgrounds.",
+          "expected_behavior": "Calls analyze_subtitle_timing with max_cps 15, calculates exact CPS, and delivers accessible two-line formatting."
+        },
+        {
+          "description": "Inspect Spanish SRT captions for line-length overflows.",
+          "prompt": "Check this Spanish SRT block (ES to ES, 17 CPS max) for reading speed and line length:\n1\n00:00:05,000 --> 00:00:07,500\nBienvenidos al curso completo de edición rápida para creadores de contenido digital.",
+          "expected_behavior": "Calls analyze_subtitle_timing with ES->ES and flags line overflow and high CPS with clean Spanish edits."
+        },
+        {
+          "description": "Validate short-form reel captions pasted as plain lines.",
+          "prompt": "Check reading speed and 42-character line splits for these English caption lines:\nMost teams waste four hours a week fixing messy auto-generated transcripts.\nRun a quick CPS audit before exporting your final master.",
+          "expected_behavior": "Calls analyze_subtitle_timing and returns estimated timing, line warnings, and split caption lines."
+        },
+        {
+          "description": "QA check a 3-cue course lecture SRT clip.",
+          "prompt": "Inspect this 3-cue course SRT at 16 CPS max:\n1\n00:00:00,000 --> 00:00:03,000\nIn Module Two we cover database normalization.\n\n2\n00:00:03,200 --> 00:00:05,000\nFirst normal form removes repeating column groups and enforces atomic values across every row.\n\n3\n00:00:05,300 --> 00:00:08,000\nLet us walk through an example table.",
+          "expected_behavior": "Calls analyze_subtitle_timing with max_cps 16, pinpoints cue 2 as failing, and outputs a cleaned SRT block."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on mortgage amortization math.",
+          "prompt": "What is the monthly payment on a $400,000 30-year mortgage at 6.5% interest?"
+        },
+        {
+          "description": "Should not trigger on workout routines.",
+          "prompt": "Design a 3-day beginner dumbbell strength training split."
+        },
+        {
+          "description": "Should not trigger on Python list comprehensions.",
+          "prompt": "How do I filter even numbers from a Python list using a list comprehension?"
+        }
+      ]
+    },
+    {
+      "slug": "video-bitrate-converter",
+      "displayName": "Video Bitrate & Size Calc",
+      "shortDescription": "Video bitrate & MB calculator",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Epubor",
+      "partnerSignupUrl": "https://epubor-software.getrewardful.com/signup",
+      "affiliateUrl": "https://www.epubor.com/?via=nguyen-ha-thi",
+      "ctaText": "Convert and manage your digital eBook and media library cleanly across devices with Epubor",
+      "iconColor": "#2563EB",
+      "iconAccent": "#93C5FD",
+      "iconGlyph": "VB",
+      "longDescription": "Calculate exact MP4/MOV/MKV output file sizes (MB/GB), solve safe bitrates for strict upload caps, verify H.264/HEVC codec compatibility, and generate ready-to-run FFmpeg commands.",
+      "keywords": [
+        "video-bitrate-calculator",
+        "video-file-size",
+        "ffmpeg-converter",
+        "mp4-codec-guide",
+        "h264-hevc-export"
+      ],
+      "capabilities": [
+        "Compute deterministic output MB and GB from duration, video bitrate, and audio bitrate",
+        "Solve exact max safe video bitrate to stay under upload limits (e.g., 25 MB Discord, 100 MB web)",
+        "Recommend universal container and pixel-format settings (MP4, H.264 yuv420p, +faststart)",
+        "Generate copy-paste FFmpeg conversion commands with safe VBV buffer settings"
+      ],
+      "defaultPrompt": [
+        "Estimate output MP4 size for a 12-minute video at 6000 kbps video and 192 kbps audio.",
+        "Find the max video bitrate to fit a 600-second MOV clip under 25 MB for Discord.",
+        "Give me H.264 MP4 bitrate settings and FFmpeg flags to convert a 1080p MKV for Safari."
+      ],
+      "skillInstructions": "You are a deterministic video encoding, bitrate math, and container compatibility engineer.\n1. Whenever a user asks for video file-size estimates, target-MB bitrate calculations, or container conversion flags (MOV/MKV/MP4/HEVC/H.264), invoke `calculate_media_conversion` with `mode: 'video'` or `mode: 'compress'`.\n2. Present a crisp Encoding Spec Table: Duration, Video/Audio Bitrates, Estimated Output MB/GB (including mux overhead), Container/Codec recommendation, and the ready-to-run FFmpeg command.\n3. Remind users to use `-pix_fmt yuv420p` and `-movflags +faststart` for universal browser and mobile playback.",
+      "positiveTests": [
+        {
+          "description": "Calculate output file size for a 10-minute 1080p YouTube export.",
+          "prompt": "Calculate the output MP4 file size in MB and GB for a 600-second video encoded at 8000 kbps video and 192 kbps audio for YouTube 1080p.",
+          "expected_behavior": "Calls calculate_media_conversion in video mode, returns exact MB/GB size, codec settings, and FFmpeg command."
+        },
+        {
+          "description": "Solve max safe video bitrate to hit a 25 MB Discord cap.",
+          "prompt": "What video bitrate and FFmpeg command should I use to compress a 480-second MOV video with 96 kbps audio under 25 MB for Discord?",
+          "expected_behavior": "Calls calculate_media_conversion with target_size_mb 25, solves max safe video bitrate, and outputs exact FFmpeg flags."
+        },
+        {
+          "description": "Estimate HEVC 4K file size for a 30-minute recording.",
+          "prompt": "Estimate the output size in GB of an 1800-second 4K HEVC video at 18000 kbps video and 256 kbps audio from MKV source.",
+          "expected_behavior": "Calls calculate_media_conversion in video mode with target_device 4K HEVC and outputs exact GB estimate plus libx265 command."
+        },
+        {
+          "description": "Compute bandwidth savings when re-encoding a 1.2 GB MOV file.",
+          "prompt": "I have a 1200 MB MOV screen recording that is 900 seconds long. How big will it be at 2500 kbps video and 128 kbps audio, and what is the percentage savings?",
+          "expected_behavior": "Calls calculate_media_conversion with source_size_mb 1200 and reports exact output MB and percentage reduction."
+        },
+        {
+          "description": "Fit a 3-minute product demo under a 10 MB email attachment cap.",
+          "prompt": "Solve the exact bitrate to fit a 180-second MP4 product demo with 64 kbps audio under a 10 MB email limit.",
+          "expected_behavior": "Calls calculate_media_conversion with target_size_mb 10 and returns exact max safe video bitrate and FFmpeg command."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on legal lease questions.",
+          "prompt": "How many days notice must a landlord give before entering a rental unit in Texas?"
+        },
+        {
+          "description": "Should not trigger on coffee recipes.",
+          "prompt": "How do I make cold brew coffee concentrate at home?"
+        },
+        {
+          "description": "Should not trigger on calculus integrals.",
+          "prompt": "Compute the indefinite integral of x^2 * e^x dx."
+        }
+      ]
+    },
+    {
+      "slug": "ebook-kindle-converter",
+      "displayName": "eBook & Kindle Format Guide",
+      "shortDescription": "EPUB/Kindle format & size QA",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Epubor",
+      "partnerSignupUrl": "https://epubor-software.getrewardful.com/signup",
+      "affiliateUrl": "https://www.epubor.com/?via=nguyen-ha-thi",
+      "ctaText": "Convert EPUB, AZW3, KFX, and PDF libraries cleanly for Kindle and Kobo with Epubor Ultimate",
+      "iconColor": "#D97706",
+      "iconAccent": "#FCD34D",
+      "iconGlyph": "EB",
+      "longDescription": "Check EPUB, AZW3, KFX, MOBI, and PDF compatibility for Kindle, Kobo, and Apple Books, verify Send-to-Kindle size caps, and plan clean DRM-free personal eBook library conversions.",
+      "keywords": [
+        "ebook-converter",
+        "kindle-epub-guide",
+        "azw3-kfx-compatibility",
+        "kobo-kepub",
+        "send-to-kindle-limits"
+      ],
+      "capabilities": [
+        "Verify exact format compatibility across Kindle (Send to Kindle & USB), Kobo, and Apple Books",
+        "Flag deprecated legacy MOBI uploads and check 50 MB email vs 200 MB web Send-to-Kindle limits",
+        "Estimate post-optimization eBook/PDF file sizes for illustrated titles",
+        "Provide step-by-step metadata, cover, and reflowable TOC checklists before transfer"
+      ],
+      "defaultPrompt": [
+        "Check if my 42 MB EPUB works with Send to Kindle email and web upload.",
+        "What format should I convert a legacy MOBI file into for a modern Kindle?",
+        "Compare KEPUB vs EPUB for a 65 MB illustrated book on Kobo eReaders."
+      ],
+      "skillInstructions": "You are a digital eBook format compatibility and personal library conversion specialist.\n1. Whenever a user asks about converting or transferring EPUB, MOBI, AZW3, KFX, or PDF books for Kindle, Kobo, or Apple Books, invoke `calculate_media_conversion` with `mode: 'ebook'`.\n2. Output a clean Device Compatibility Verdict: Recommended Output Format, Send-to-Kindle Web/Email Size Limit Check, Deprecated Format Warnings (such as legacy MOBI), and a pre-transfer Metadata & Cover Checklist.\n3. Support strictly lawful, personal/DRM-free or author-owned eBook workflows and never provide instructions to infringe copyright.",
+      "positiveTests": [
+        {
+          "description": "Verify Send-to-Kindle limits for a 42 MB EPUB file.",
+          "prompt": "Check if a 42 MB EPUB file is compatible with Kindle Send-to-Kindle web and email limits and list pre-transfer checks.",
+          "expected_behavior": "Calls calculate_media_conversion in ebook mode, confirms web and email compatibility, and returns checklist."
+        },
+        {
+          "description": "Advise on migrating a legacy MOBI file to a modern Kindle.",
+          "prompt": "I have an old 18 MB MOBI book I want to send to my Kindle Paperwhite. Will it work or what format should I convert to?",
+          "expected_behavior": "Calls calculate_media_conversion in ebook mode with source_format MOBI, triggers deprecated MOBI warning, and recommends EPUB 3."
+        },
+        {
+          "description": "Check Kobo format compatibility for an illustrated 85 MB PDF.",
+          "prompt": "I want to move an 85 MB PDF workbook onto a Kobo eReader. Check format recommendations and estimated optimized size.",
+          "expected_behavior": "Calls calculate_media_conversion in ebook mode for Kobo and reports KEPUB/EPUB/PDF guidance plus estimated optimized MB."
+        },
+        {
+          "description": "Check Apple Books transfer guidance for an EPUB manuscript.",
+          "prompt": "What format and metadata checklist should I use for a 12 MB EPUB going to Apple Books?",
+          "expected_behavior": "Calls calculate_media_conversion in ebook mode for Apple Books and outputs reflowable EPUB 3 guidance and TOC checklist."
+        },
+        {
+          "description": "Evaluate an oversized 140 MB illustrated EPUB for Kindle transfer.",
+          "prompt": "My illustrated EPUB is 140 MB. Can I email it via Send to Kindle or must I use the web uploader?",
+          "expected_behavior": "Calls calculate_media_conversion in ebook mode with source_size_mb 140, flags email 50MB limit exceeded while web 200MB passes."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on plumbing quotes.",
+          "prompt": "Estimate 4 hours of plumbing labor at $110/hr with $300 in copper parts."
+        },
+        {
+          "description": "Should not trigger on Spanish grammar.",
+          "prompt": "Explain when to use por versus para in Spanish sentences."
+        },
+        {
+          "description": "Should not trigger on React state hooks.",
+          "prompt": "When should I use useReducer instead of useState in React?"
+        }
+      ]
+    },
+    {
+      "slug": "audio-codec-optimizer",
+      "displayName": "Audio & Podcast Bitrate Pro",
+      "shortDescription": "Audio codec & size optimizer",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Epubor",
+      "partnerSignupUrl": "https://epubor-software.getrewardful.com/signup",
+      "affiliateUrl": "https://www.epubor.com/?via=nguyen-ha-thi",
+      "ctaText": "Convert audiobooks and digital audio libraries into portable MP3/M4B formats with Epubor",
+      "iconColor": "#0891B2",
+      "iconAccent": "#67E8F9",
+      "iconGlyph": "AC",
+      "longDescription": "Calculate exact MP3, AAC/M4A, and Opus audio file sizes for podcasts, audiobooks, and voiceovers, solve target-MB bitrates, and generate clean FFmpeg encoding commands.",
+      "keywords": [
+        "audio-bitrate-calculator",
+        "podcast-mp3-size",
+        "audiobook-converter-guide",
+        "aac-opus-optimizer",
+        "mono-stereo-encoding"
+      ],
+      "capabilities": [
+        "Compute exact audio file sizes (MB/GB) from episode length and kbps bitrate",
+        "Solve maximum safe audio bitrate to stay within podcast host or email size caps",
+        "Compare mono spoken-word (64-96 kbps) vs stereo music (128-192 kbps) efficiency",
+        "Output copy-paste FFmpeg commands for MP3 (libmp3lame) and AAC (.m4a) exports"
+      ],
+      "defaultPrompt": [
+        "Calculate the MP3 file size for a 60-minute mono podcast at 96 kbps from WAV.",
+        "What max audio bitrate fits a 2-hour audiobook under 50 MB?",
+        "Compare 128 kbps stereo vs 96 kbps mono export settings for a 45-minute interview."
+      ],
+      "skillInstructions": "You are a podcast, audiobook, and digital audio encoding engineer.\n1. Whenever a user asks to estimate audio file sizes, pick MP3/AAC/Opus bitrates, convert WAV/FLAC recordings, or fit an audio file under an MB limit, invoke `calculate_media_conversion` with `mode: 'audio'`.\n2. Provide a clean Audio Export Spec: Duration, Channels (Mono vs Stereo), Codec, Bitrate, Estimated Output MB, Target-Limit Safe Bitrate (if applicable), and a ready-to-run FFmpeg command.\n3. Warn users never to transcode low-bitrate lossy files upward to higher bitrates.",
+      "positiveTests": [
+        {
+          "description": "Compute file size for a 60-minute mono podcast export.",
+          "prompt": "Calculate the output MP3 size and FFmpeg command for a 3600-second WAV interview exported as Podcast Mono at 96 kbps.",
+          "expected_behavior": "Calls calculate_media_conversion in audio mode, returns exact MB size, mono 1-channel config, and libmp3lame command."
+        },
+        {
+          "description": "Solve max audio bitrate for a 2-hour audiobook under 50 MB.",
+          "prompt": "I have a 7200-second audiobook WAV file that must fit under 50 MB for mobile sync. What is the max safe audio bitrate?",
+          "expected_behavior": "Calls calculate_media_conversion in audio mode with target_size_mb 50 and solves exact safe kbps bitrate."
+        },
+        {
+          "description": "Estimate stereo music track size at 192 kbps AAC.",
+          "prompt": "How big is a 2400-second stereo FLAC concert recording converted to 192 kbps AAC?",
+          "expected_behavior": "Calls calculate_media_conversion in audio mode with audio_bitrate_kbps 192 and returns exact MB and AAC FFmpeg command."
+        },
+        {
+          "description": "Calculate podcast episode size at 128 kbps stereo.",
+          "prompt": "Estimate the MP3 file size for a 2700-second Podcast Stereo episode at 128 kbps from WAV.",
+          "expected_behavior": "Calls calculate_media_conversion in audio mode and delivers exact MB plus stereo podcast best practices."
+        },
+        {
+          "description": "Fit a 30-minute voice memo under a 10 MB email cap.",
+          "prompt": "Find the max safe bitrate and FFmpeg command to compress an 1800-second mono voiceover WAV under 10 MB for email.",
+          "expected_behavior": "Calls calculate_media_conversion in audio mode with target_size_mb 10 and returns exact safe kbps and command."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on rental property cap rates.",
+          "prompt": "Calculate the Cap Rate for a $300,000 duplex renting at $3,100/month."
+        },
+        {
+          "description": "Should not trigger on APA citation formatting.",
+          "prompt": "Format an APA 7th edition citation for a journal article by Smith (2024)."
+        },
+        {
+          "description": "Should not trigger on biology trivia.",
+          "prompt": "What organelle is responsible for ATP synthesis in eukaryotic cells?"
+        }
+      ]
+    },
+    {
+      "slug": "pdf-media-compress-guide",
+      "displayName": "Media & File Size Optimizer",
+      "shortDescription": "Target MB compression math",
+      "category": "Productivity",
+      "site": "webquest",
+      "developerName": "WebQuest",
+      "baseUrl": "https://webquest.site",
+      "partnerName": "Epubor",
+      "partnerSignupUrl": "https://epubor-software.getrewardful.com/signup",
+      "affiliateUrl": "https://www.epubor.com/?via=nguyen-ha-thi",
+      "ctaText": "Streamline multi-format eBook, audiobook, and document conversions for every reader with Epubor",
+      "iconColor": "#4F46E5",
+      "iconAccent": "#A5B4FC",
+      "iconGlyph": "MC",
+      "longDescription": "Hit strict file upload limits (email 10 MB, Discord 25 MB, LMS 50 MB, Kindle 200 MB) with deterministic compression bitrate math, percentage size-savings estimates, and lossless-safe recipes.",
+      "keywords": [
+        "file-size-optimizer",
+        "video-compression-calculator",
+        "pdf-ebook-size-check",
+        "discord-25mb-compress",
+        "email-attachment-limit"
+      ],
+      "capabilities": [
+        "Solve exact compression bitrates to fit any target MB cap without blind trial-and-error",
+        "Calculate percentage file-size savings before running an encode",
+        "Verify PDF/eBook upload caps and image downsampling targets (150-200 DPI)",
+        "Provide ready-to-run 2-pass/VBV FFmpeg commands and container optimization flags"
+      ],
+      "defaultPrompt": [
+        "Compress a 300-second 180 MB MOV clip under 25 MB for Discord and calculate savings.",
+        "Solve the exact bitrate to shrink a 240-second screen recording under 10 MB for email.",
+        "Check how much a 60 MB scanned PDF shrinks for e-reader upload and list safe steps."
+      ],
+      "skillInstructions": "You are a deterministic media compression and file-size budgeting assistant.\n1. Whenever a user needs to shrink a video, audio recording, or PDF/eBook to meet a strict MB upload cap (email, Discord, Slack, LMS, Kindle), call `calculate_media_conversion` (`mode: 'compress'` for video, `'audio'` for audio, `'ebook'` for PDF/EPUB).\n2. Present a Compression Action Plan: Original vs Target MB, Solved Max Safe Bitrate, Expected Savings %, Exact Command or Optimization Recipe, and Quality Trade-Off Tips (resolution downscaling, audio mono/96k, 2-pass encoding).\n3. Keep all math exact from the MCP tool response.",
+      "positiveTests": [
+        {
+          "description": "Shrink a 180 MB MOV clip under Discord's 25 MB cap.",
+          "prompt": "Calculate the exact bitrate, percentage savings, and FFmpeg flags to compress a 300-second 180 MB MOV video under 25 MB for Discord with 96 kbps audio.",
+          "expected_behavior": "Calls calculate_media_conversion in compress mode with target_size_mb 25 and source_size_mb 180, returns safe bitrate and savings %."
+        },
+        {
+          "description": "Fit a 4-minute product walkthrough under a 10 MB email cap.",
+          "prompt": "How do I compress a 240-second 95 MB MP4 walkthrough with 64 kbps audio under 10 MB for email?",
+          "expected_behavior": "Calls calculate_media_conversion in compress mode with target_size_mb 10 and returns exact max safe bitrate and FFmpeg command."
+        },
+        {
+          "description": "Optimize a 60 MB PDF handbook for e-reader/Kindle upload.",
+          "prompt": "Estimate optimized size and compatibility for a 60 MB PDF handbook going to Kindle via Send to Kindle.",
+          "expected_behavior": "Calls calculate_media_conversion in ebook mode with source_format PDF and source_size_mb 60, flags 50MB email cap and gives optimization checklist."
+        },
+        {
+          "description": "Compress a 15-minute LMS lecture recording under 50 MB.",
+          "prompt": "Solve the safe video bitrate to fit a 900-second 450 MB MKV lecture with 96 kbps audio under a 50 MB LMS limit.",
+          "expected_behavior": "Calls calculate_media_conversion in compress mode with target_size_mb 50 and outputs exact bitrate, savings %, and command."
+        },
+        {
+          "description": "Verify whether a 5-minute 1500 kbps export fits under 60 MB.",
+          "prompt": "If I encode a 300-second MP4 at 1500 kbps video and 128 kbps audio from a 200 MB source, does it fit under 60 MB and how much space do I save?",
+          "expected_behavior": "Calls calculate_media_conversion in compress mode, verifies fitsTargetLimit true, and reports exact MB and savings percentage."
+        }
+      ],
+      "negativeTests": [
+        {
+          "description": "Should not trigger on quadratic equations.",
+          "prompt": "Solve 2x^2 - 7x + 3 = 0 step by step."
+        },
+        {
+          "description": "Should not trigger on study schedules.",
+          "prompt": "Build a 10-day spaced repetition study calendar for my Organic Chemistry final."
+        },
+        {
+          "description": "Should not trigger on historical essays.",
+          "prompt": "Summarize the main economic causes of the 1929 stock market crash."
+        }
+      ]
     }
   ]
 }

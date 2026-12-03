@@ -196,6 +196,13 @@ PRIMARY_MCP_TOOL = {
     "landlord-lease-helper": "calculate_rental_metrics",
     "rental-roi-calculator": "calculate_rental_metrics",
     "tenant-screening-guide": "calculate_rental_metrics",
+    "video-subtitle-translator": "analyze_subtitle_timing",
+    "youtube-dubbing-script": "analyze_subtitle_timing",
+    "srt-caption-qa-check": "analyze_subtitle_timing",
+    "video-bitrate-converter": "calculate_media_conversion",
+    "ebook-kindle-converter": "calculate_media_conversion",
+    "audio-codec-optimizer": "calculate_media_conversion",
+    "pdf-media-compress-guide": "calculate_media_conversion",
 }
 
 
