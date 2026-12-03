@@ -1,0 +1,20 @@
+{
+  "name": "kdp-book-outline-coach",
+  "displayName": "KDP Book Outline & Royalty",
+  "version": "1.0.2",
+  "description": "Plan Amazon KDP nonfiction and fiction books with deterministic page counts, exact spine widths (inches/mm), printing cost estimates, 60% paperback / 70% eBook royalties, and structured chapter outlines.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/kdp-book-outline-coach"
+  },
+  "homepage": "https://webquest.site/plugins/kdp-book-outline-coach",
+  "license": "MIT",
+  "keywords": [
+    "kdp-royalty-calculator",
+    "book-outline-planner",
+    "kdp-spine-width",
+    "self-publishing-kdp",
+    "paperback-print-cost"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ebook-launch-planner",
+  "displayName": "Self-Publish eBook Planner",
+  "version": "1.0.2",
+  "description": "Plan indie eBook and paperback launches with exact 70% vs 35% royalty tier math, unit-sales targets for $1,000 profit, writing-to-launch timelines, and Gumroad/KDP release checklists.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/ebook-launch-planner"
+  },
+  "homepage": "https://webquest.site/plugins/ebook-launch-planner",
+  "license": "MIT",
+  "keywords": [
+    "ebook-launch-planner",
+    "self-publishing-pricing",
+    "ebook-royalty-math",
+    "indie-author-launch",
+    "digital-book-pricing"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "novel-chapter-pacing",
+  "displayName": "Novel Chapter & Word Planner",
+  "version": "1.0.2",
+  "description": "Structure fiction novels with deterministic chapter word budgets, 3-act/4-act pacing milestones, daily drafting schedules, revision buffers, and paperback page-count projections.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/novel-chapter-pacing"
+  },
+  "homepage": "https://webquest.site/plugins/novel-chapter-pacing",
+  "license": "MIT",
+  "keywords": [
+    "novel-chapter-pacing",
+    "fiction-word-budget",
+    "writing-schedule-calculator",
+    "book-draft-milestones",
+    "author-productivity"
+  ]
+}
