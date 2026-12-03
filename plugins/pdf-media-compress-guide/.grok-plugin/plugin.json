@@ -1,0 +1,20 @@
+{
+  "name": "pdf-media-compress-guide",
+  "displayName": "Media & File Size Optimizer",
+  "version": "1.0.2",
+  "description": "Hit strict file upload limits (email 10 MB, Discord 25 MB, LMS 50 MB, Kindle 200 MB) with deterministic compression bitrate math, percentage size-savings estimates, and lossless-safe recipes.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/pdf-media-compress-guide"
+  },
+  "homepage": "https://webquest.site/plugins/pdf-media-compress-guide",
+  "license": "MIT",
+  "keywords": [
+    "file-size-optimizer",
+    "video-compression-calculator",
+    "pdf-ebook-size-check",
+    "discord-25mb-compress",
+    "email-attachment-limit"
+  ]
+}

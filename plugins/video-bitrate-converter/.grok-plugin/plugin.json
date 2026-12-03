@@ -1,0 +1,20 @@
+{
+  "name": "video-bitrate-converter",
+  "displayName": "Video Bitrate & Size Calc",
+  "version": "1.0.2",
+  "description": "Calculate exact MP4/MOV/MKV output file sizes (MB/GB), solve safe bitrates for strict upload caps, verify H.264/HEVC codec compatibility, and generate ready-to-run FFmpeg commands.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/video-bitrate-converter"
+  },
+  "homepage": "https://webquest.site/plugins/video-bitrate-converter",
+  "license": "MIT",
+  "keywords": [
+    "video-bitrate-calculator",
+    "video-file-size",
+    "ffmpeg-converter",
+    "mp4-codec-guide",
+    "h264-hevc-export"
+  ]
+}

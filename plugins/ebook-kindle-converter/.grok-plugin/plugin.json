@@ -1,0 +1,20 @@
+{
+  "name": "ebook-kindle-converter",
+  "displayName": "eBook & Kindle Format Guide",
+  "version": "1.0.2",
+  "description": "Check EPUB, AZW3, KFX, MOBI, and PDF compatibility for Kindle, Kobo, and Apple Books, verify Send-to-Kindle size caps, and plan clean DRM-free personal eBook library conversions.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/ebook-kindle-converter"
+  },
+  "homepage": "https://webquest.site/plugins/ebook-kindle-converter",
+  "license": "MIT",
+  "keywords": [
+    "ebook-converter",
+    "kindle-epub-guide",
+    "azw3-kfx-compatibility",
+    "kobo-kepub",
+    "send-to-kindle-limits"
+  ]
+}

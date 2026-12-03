@@ -1,0 +1,20 @@
+{
+  "name": "video-subtitle-translator",
+  "displayName": "Video Subtitle & Timing QA",
+  "version": "1.0.2",
+  "description": "Audit SRT/VTT subtitle readability, compute exact characters-per-second (CPS) pacing, forecast multilingual expansion ratios, and tighten captions for global video localization.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/video-subtitle-translator"
+  },
+  "homepage": "https://webquest.site/plugins/video-subtitle-translator",
+  "license": "MIT",
+  "keywords": [
+    "video-subtitle-translator",
+    "subtitle-timing",
+    "srt-cps-audit",
+    "video-localization",
+    "caption-readability"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "youtube-dubbing-script",
+  "displayName": "YouTube Dubbing Script Prep",
+  "version": "1.0.2",
+  "description": "Adapt YouTube narration and multi-language audio tracks by computing deterministic language expansion ratios, dubbing overrun risks, and time-aligned condensed script rewrites.",
+  "author": {
+    "name": "WebQuest",
+    "email": "nguyenhathi218@gmail.com",
+    "url": "https://webquest.site/plugins/youtube-dubbing-script"
+  },
+  "homepage": "https://webquest.site/plugins/youtube-dubbing-script",
+  "license": "MIT",
+  "keywords": [
+    "youtube-dubbing",
+    "multilingual-audio",
+    "video-translation-script",
+    "lip-sync-pacing",
+    "creator-localization"
+  ]
+}
