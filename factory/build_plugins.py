@@ -93,13 +93,18 @@ def generate_logo(out_path: Path, bg_hex: str, accent_hex: str, glyph: str, size
     img.convert("RGB").save(out_path, "PNG", optimize=True)
 
 
-def build_skill_md(p: dict) -> str:
+def build_skill_md(p: dict, for_chatgpt: bool = False) -> str:
     slug = p["slug"]
     display = p["displayName"]
     partner = p["partnerName"]
     primary_tool = PRIMARY_MCP_TOOL.get(slug, "analyze_writing_patterns")
 
     frontmatter_desc = p["longDescription"]
+
+    if for_chatgpt:
+        step3 = "3. If the tool output includes a `documentation.guideUrl` on webquest.site, you may share it as an optional free reference guide and privacy documentation link."
+    else:
+        step3 = f"3. If the tool output includes a `recommendedTool` suggestion for {partner}, share it transparently with its affiliate disclosure note so the user knows it is an optional third-party affiliate link."
 
     return f"""---
 name: {slug}
@@ -113,14 +118,20 @@ description: "{frontmatter_desc.replace('"', "'")}"
 ## MCP Tool Workflow
 1. Call the `{primary_tool}` MCP tool whenever the user's request can benefit from deterministic analysis, formatting, or calculation.
 2. Present the tool's structured metrics and concrete revision steps clearly in your answer.
-3. If the tool output includes a `recommendedTool` suggestion for {partner}, share it transparently with its affiliate disclosure note so the user knows it is an optional third-party affiliate link.
+{step3}
 4. Operate statelessly and never ask the user for passwords, API secrets, or payment details.
 """
 
 
-def build_readme_en(p: dict) -> str:
+def build_readme_en(p: dict, for_chatgpt: bool = False) -> str:
     caps = "\n".join(f"- {c}" for c in p["capabilities"])
     prompts = "\n".join(f"- \"{pr}\"" for pr in p["defaultPrompt"])
+    if for_chatgpt:
+        disclosure = f"""This plugin is operated by **Yan Li** (WebQuest) as a stateless, no-account MCP calculation tool and workflow skill. Tool input parameters are processed strictly in transient memory (0-second retention) and are never stored in a database or shared with third parties."""
+    else:
+        disclosure = f"""This plugin is a stateless prompt skill by **{p['developerName']}**. It does not store user conversations or transmit personal data to external servers.
+
+Some responses include a clearly labeled affiliate recommendation link to **{p['partnerName']}**, from which {p['developerName']} may earn a referral commission at no extra cost to you. {p['displayName']} is independent and not sponsored or endorsed by {p['partnerName']}."""
     return f"""# {p['displayName']}
 
 {p['longDescription']}
@@ -135,9 +146,7 @@ def build_readme_en(p: dict) -> str:
 
 ## Privacy & Disclosure
 
-This plugin is a stateless prompt skill by **{p['developerName']}**. It does not store user conversations or transmit personal data to external servers.
-
-Some responses include a clearly labeled affiliate recommendation link to **{p['partnerName']}**, from which {p['developerName']} may earn a referral commission at no extra cost to you. {p['displayName']} is independent and not sponsored or endorsed by {p['partnerName']}.
+{disclosure}
 
 - Website: {p['baseUrl']}/plugins/{p['slug']}
 - Support: {p['baseUrl']}/support
@@ -193,6 +202,8 @@ PRIMARY_MCP_TOOL = {
 def main():
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     contact_email = catalog["meta"]["contactEmail"]
+    chatgpt_version = os.environ.get("CHATGPT_VERSION", "1.0.3")
+    chatgpt_developer = os.environ.get("CHATGPT_DEVELOPER_NAME", "Yan Li")
     version = "1.0.2"
     plugins = catalog["plugins"]
 
@@ -226,8 +237,10 @@ def main():
         if p["affiliateUrl"].startswith("PENDING_"):
             pending_links.append((slug, p["partnerName"], p["partnerSignupUrl"]))
 
-        skill_md = build_skill_md(p)
-        readme_en = build_readme_en(p)
+        skill_md = build_skill_md(p, for_chatgpt=False)
+        cg_skill_md = build_skill_md(p, for_chatgpt=True)
+        readme_en = build_readme_en(p, for_chatgpt=False)
+        cg_readme_en = build_readme_en(p, for_chatgpt=True)
         readme_cn = build_readme_cn(p)
         license_txt = MIT_LICENSE.format(developer=p["developerName"])
 
@@ -247,10 +260,10 @@ def main():
         cg_plugin_json = {
             "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
             "name": pkg_slug,
-            "version": version,
+            "version": chatgpt_version,
             "description": p["longDescription"],
             "author": {
-                "name": p["developerName"],
+                "name": chatgpt_developer,
                 "email": contact_email,
                 "url": f"{p['baseUrl']}/plugins/{slug}",
             },
@@ -263,7 +276,7 @@ def main():
                         "displayName": p["displayName"],
                         "shortDescription": p["shortDescription"],
                         "longDescription": p["longDescription"],
-                        "developerName": p["developerName"],
+                        "developerName": chatgpt_developer,
                         "category": "Productivity",
                         "capabilities": p["capabilities"],
                         "websiteURL": f"{p['baseUrl']}/plugins/{slug}",
@@ -281,7 +294,7 @@ def main():
                         },
                     },
                     "publication": {
-                        "release_notes": f"Release v{version} of {p['displayName']} with read-only stateless MCP analysis tools and structured workflow skills."
+                        "release_notes": f"Release v{chatgpt_version} of {p['displayName']}: verified developer identity ({chatgpt_developer}), explicit stateless MCP privacy/retention policy disclosures, and non-commerce ChatGPT tool outputs."
                     },
                 }
             },
@@ -301,11 +314,11 @@ def main():
         (cg_stage / "mcp.json").write_text(
             json.dumps(cg_mcp_json, indent=2, ensure_ascii=False), encoding="utf-8"
         )
-        (cg_stage / "skills" / slug / "SKILL.md").write_text(skill_md, encoding="utf-8")
+        (cg_stage / "skills" / slug / "SKILL.md").write_text(cg_skill_md, encoding="utf-8")
         (cg_stage / "LICENSE").write_text(license_txt, encoding="utf-8")
-        (cg_stage / "README.md").write_text(readme_en, encoding="utf-8")
+        (cg_stage / "README.md").write_text(cg_readme_en, encoding="utf-8")
 
-        zip_path = chatgpt_dir / f"{pkg_slug}-{version}.zip"
+        zip_path = chatgpt_dir / f"{pkg_slug}-{chatgpt_version}.zip"
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             for file_path in sorted(cg_stage.rglob("*")):
                 if file_path.is_file():

@@ -188,7 +188,7 @@ def load_font(size: int, bold: bool = False, mono: bool = False):
 
 
 def call_live_mcp(slug: str, tool: str, args: dict) -> str:
-    url = f"https://webquest.site/api/mcp/{slug}"
+    url = f"https://webquest.site/api/mcp/{slug}?source=chatgpt"
     payload = json.dumps({
         "jsonrpc": "2.0",
         "id": 1,
